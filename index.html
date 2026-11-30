@@ -17,6 +17,12 @@
       --cocoa-soft: #ead6be;
       --cocoa-soft-bottom: #e0c7a8;
       --cocoa-border: rgba(140, 88, 40, 0.24);
+      --caramel-top: #a86425;
+      --caramel-bottom: #6e3c10;
+      --caramel-hover: rgba(255, 248, 238, 0.14);
+      --caramel-active: #fff8ee;
+      --caramel-active-text: #4a2608;
+      --caramel-border: rgba(255, 244, 226, 0.22);
       --egg-brown: #8c5828;
       --egg-brown-dark: #4a2c11;
       --card-bg: #fffdf9;
@@ -45,30 +51,149 @@
     }
 
     body {
-      padding: 24px 28px;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background:
         radial-gradient(circle at 15% 10%, #ffffff 0%, transparent 45%),
         radial-gradient(circle at 85% 90%, rgba(239, 224, 200, 0.7), transparent 50%),
         linear-gradient(160deg, var(--page-bright) 0%, var(--page-soft) 100%);
       color: var(--text-primary);
+    }
+
+    .app-frame {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Sidebar coklat karamel penuh dari atas ke bawah */
+    .side-navbar {
+      width: 242px;
+      flex-shrink: 0;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: stretch;
+      background: linear-gradient(180deg, var(--caramel-top) 0%, var(--caramel-bottom) 100%);
+      color: #fff8ee;
+      border-right: 1px solid rgba(74, 38, 8, 0.35);
+      padding: 22px 16px;
+      box-shadow: 6px 0 24px rgba(74, 44, 17, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-top {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: #fff8ee;
+      border-bottom: 1px dashed var(--caramel-border);
+    }
+
+    .nav-brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 248, 238, 0.16);
+      border: 1px solid var(--caramel-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255, 244, 226, 0.82);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: rgba(255, 248, 238, 0.88);
+      background: transparent;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+      background: var(--caramel-hover);
+      border-color: var(--caramel-border);
+    }
+
+    .nav-link.active {
+      color: var(--caramel-active-text);
+      background: var(--caramel-active);
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(45, 22, 4, 0.25);
+    }
+
+    .nav-link i {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .nav-footer-note {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(45, 22, 4, 0.24);
+      border: 1px solid var(--caramel-border);
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: rgba(255, 248, 238, 0.88);
+    }
+
+    /* Area utama memenuhi tinggi layar */
+    .content-stage {
+      flex: 1;
+      min-width: 0;
+      min-height: 100vh;
+      padding: 18px 22px;
       display: flex;
       flex-direction: column;
     }
 
     .unified-cocoa-shell {
       width: 100%;
-      max-width: 1520px;
-      margin: 0 auto;
       flex: 1;
-      padding: 24px;
-      border-radius: 24px;
+      padding: 20px 22px;
+      border-radius: 22px;
       background: linear-gradient(165deg, var(--cocoa-soft) 0%, var(--cocoa-soft-bottom) 100%);
       border: 1px solid var(--cocoa-border);
       box-shadow: 0 12px 30px rgba(74, 44, 17, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .topbar {
@@ -76,7 +201,7 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 12px;
-      padding: 15px 22px;
+      padding: 13px 20px;
       background: var(--card-bg);
       border: 1px solid var(--border-shell);
       border-radius: 16px;
@@ -90,7 +215,7 @@
     h1.main-title {
       margin: 0;
       text-align: center;
-      font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+      font-size: clamp(1.15rem, 1.9vw, 1.6rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--egg-brown-dark);
@@ -128,15 +253,15 @@
     .main-layout {
       flex: 1;
       display: grid;
-      grid-template-columns: minmax(360px, 38%) minmax(0, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(340px, 39%) minmax(0, 1fr);
+      gap: 18px;
       align-items: stretch;
     }
 
     .left-column {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       height: 100%;
     }
 
@@ -144,21 +269,25 @@
       flex: 1;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .right-column {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
       height: 100%;
+    }
+
+    .right-column > .card {
+      flex-shrink: 0;
     }
 
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border-shell);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px 18px;
       box-shadow: 0 4px 12px rgba(74, 44, 17, 0.05);
     }
 
@@ -166,7 +295,7 @@
       position: relative;
       overflow: hidden;
       height: 100%;
-      min-height: 142px;
+      min-height: 136px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -186,7 +315,7 @@
     }
 
     .metric-title {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--egg-brown-dark);
       display: inline-flex;
@@ -196,7 +325,7 @@
 
     .metric-card.centered-metric .metric-title {
       justify-content: center;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
     }
 
     .metric-title i {
@@ -207,52 +336,53 @@
 
     .metric-value {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(1.3rem, 2.1vw, 1.8rem);
+      font-size: clamp(1.25rem, 2vw, 1.75rem);
       font-weight: 700;
-      margin-top: 8px;
+      margin-top: 6px;
       color: var(--text-primary);
     }
 
     .metric-card.centered-metric .metric-value {
-      font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+      font-size: clamp(1.55rem, 2.5vw, 2.2rem);
       margin: auto 0;
-      padding: 6px 0;
+      padding: 4px 0;
     }
 
     .metric-card.hatch-day-card {
-      justify-content: flex-start;
-      gap: 6px;
-      padding: 14px 14px 16px;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 12px 14px 14px;
     }
 
     .nest-illustration-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 4px auto 2px;
+      margin: 2px auto;
       width: 100%;
-      max-width: 200px;
-      max-height: 130px;
+      max-width: 190px;
+      max-height: 112px;
+      flex: 1;
     }
 
     .nest-illustration-wrap svg {
       width: 100%;
       height: 100%;
-      max-height: 130px;
+      max-height: 112px;
       display: block;
       filter: drop-shadow(0 4px 8px rgba(74, 44, 17, 0.14));
     }
 
     .metric-card.hatch-day-card .metric-value {
-      margin: 2px 0 0;
+      margin: 0;
       padding: 0;
       line-height: 1.15;
-      font-size: clamp(1.45rem, 2.25vw, 1.95rem);
+      font-size: clamp(1.35rem, 2.1vw, 1.85rem);
     }
 
     .gauge-box {
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 6px;
+      padding-top: 6px;
       border-top: 1px dashed rgba(140, 88, 40, 0.24);
       display: flex;
       flex-direction: column;
@@ -261,14 +391,14 @@
 
     .gauge-box canvas {
       width: 100%;
-      max-width: 196px;
-      height: 98px;
+      max-width: 186px;
+      height: 92px;
       display: block;
     }
 
     .gauge-scale {
       width: 100%;
-      max-width: 196px;
+      max-width: 186px;
       display: flex;
       justify-content: space-between;
       font-family: 'JetBrains Mono', monospace;
@@ -279,9 +409,9 @@
     }
 
     .gauge-setpoint-readout {
-      margin-top: 5px;
+      margin-top: 4px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--accent-olive);
       text-align: center;
@@ -289,7 +419,7 @@
     }
 
     .gauge-status {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       color: var(--egg-brown-dark);
       margin-top: 2px;
@@ -297,8 +427,8 @@
     }
 
     .section-heading {
-      margin: 0 0 14px;
-      font-size: 1.02rem;
+      margin: 0 0 12px;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--egg-brown-dark);
       display: inline-flex;
@@ -321,23 +451,23 @@
 
     .hatch-top-row {
       display: grid;
-      grid-template-columns: minmax(190px, 1.2fr) minmax(150px, 0.8fr) auto;
-      gap: 14px;
+      grid-template-columns: minmax(180px, 1.2fr) minmax(140px, 0.8fr) auto;
+      gap: 12px;
       align-items: end;
       background: var(--card-soft);
       border: 1px solid var(--border-shell);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 12px 14px;
     }
 
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .field-label {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--egg-brown-dark);
       display: inline-flex;
@@ -354,14 +484,14 @@
     input[type="date"],
     input[type="number"] {
       width: 100%;
-      min-height: 44px;
-      padding: 9px 12px;
+      min-height: 40px;
+      padding: 7px 11px;
       border-radius: 11px;
       border: 1.5px solid rgba(140, 88, 40, 0.34);
       background: #fffdf9;
       color: var(--text-primary);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
       outline: none;
     }
@@ -373,12 +503,12 @@
     }
 
     .btn {
-      min-height: 38px;
-      padding: 8px 14px;
+      min-height: 36px;
+      padding: 7px 13px;
       border-radius: 11px;
       border: none;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -401,9 +531,9 @@
     }
 
     .btn-primary {
-      min-height: 44px;
-      padding: 9px 18px;
-      font-size: 0.88rem;
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 0.86rem;
       background: linear-gradient(135deg, #8c5828, #5c3614);
       color: #fffdf9;
     }
@@ -414,10 +544,10 @@
     }
 
     .calendar-split {
-      margin-top: 16px;
+      margin-top: 12px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 14px;
     }
 
     .cal-box {
@@ -430,8 +560,8 @@
     }
 
     .cal-header {
-      padding: 8px 12px;
-      font-size: 0.76rem;
+      padding: 7px 12px;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -460,15 +590,15 @@
     }
 
     .cal-body {
-      padding: 12px 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
     .cal-day-badge {
-      min-width: 54px;
-      height: 56px;
+      min-width: 50px;
+      height: 52px;
       border-radius: 12px;
       background: var(--card-soft);
       border: 1px solid rgba(140, 88, 40, 0.25);
@@ -481,13 +611,13 @@
 
     .cal-day-num {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--egg-brown-dark);
     }
 
     .cal-weekday {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: var(--text-muted);
       margin-top: 2px;
@@ -496,17 +626,17 @@
     .cal-meta {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .cal-month-year {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .cal-sub {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -515,15 +645,15 @@
       flex: 1;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-      min-height: 290px;
+      gap: 18px;
+      min-height: 260px;
     }
 
     .chart-card {
-      flex: 1;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      min-height: 268px;
+      min-height: 250px;
     }
 
     .chart-header {
@@ -531,22 +661,22 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .chart-header .section-heading {
       margin: 0;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
     }
 
     .chart-wrap {
       position: relative;
       flex: 1;
-      min-height: 210px;
+      min-height: 195px;
       width: 100%;
     }
 
-    @media (max-width: 1120px) {
+    @media (max-width: 1180px) {
       .charts-grid {
         grid-template-columns: 1fr;
       }
@@ -570,14 +700,45 @@
         min-height: 128px;
       }
       .chart-wrap {
-        min-height: 240px;
+        min-height: 230px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .app-frame {
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .side-navbar {
+        width: 100%;
+        min-height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid rgba(74, 38, 8, 0.35);
+        padding: 12px 14px;
+        gap: 10px;
+      }
+      .nav-top {
+        gap: 10px;
+      }
+      .nav-brand {
+        border-bottom: none;
+        padding: 2px 4px;
+      }
+      .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .nav-footer-note {
+        display: none;
+      }
+      .content-stage {
+        min-height: auto;
+        padding: 14px 12px 20px;
       }
     }
 
     @media (max-width: 640px) {
-      body {
-        padding: 14px 12px;
-      }
       .unified-cocoa-shell {
         padding: 14px;
         border-radius: 18px;
@@ -601,219 +762,256 @@
   </style>
 </head>
 <body>
-  <div class="unified-cocoa-shell">
-    <header class="topbar">
-      <span class="topbar-spacer" aria-hidden="true"></span>
-      <h1 class="main-title">
-        <i data-lucide="egg" style="color: #d97706;"></i>
-        Hello! Welcome To Your Smart Brooder
-      </h1>
-      <div class="status-pill">
-        <span class="dot"></span>
-        <span id="syncStatus">--</span>
+  <div class="app-frame">
+    <aside class="side-navbar" aria-label="Navigasi Halaman">
+      <div class="nav-top">
+        <a href="index.html" class="nav-brand">
+          <span class="nav-brand-icon">
+            <i data-lucide="flame" style="color: #fcd34d;"></i>
+          </span>
+          <span>
+            Smart Brooder
+            <span class="nav-brand-sub">ESP32 + SSR + Supabase</span>
+          </span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link active">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="data.html" class="nav-link">
+            <i data-lucide="table"></i>
+            <span>Tabel Data</span>
+          </a>
+          <a href="about.html" class="nav-link">
+            <i data-lucide="book-open"></i>
+            <span>Info Telur &amp; Alat</span>
+          </a>
+        </nav>
       </div>
-    </header>
 
-    <main class="main-layout">
-      <section class="left-column">
-        <div class="pair-row">
-          <div class="card metric-card centered-metric" style="--metric-color: var(--accent-amber);">
-            <div class="metric-title">
-              <i data-lucide="thermometer" style="color: #ea580c;"></i>
-              Suhu Aktual
-            </div>
-            <div class="metric-value" id="dsTemp">-- °C</div>
+      <div class="nav-footer-note">
+        Folder: <strong>Dokumen/Brooder/HTML/</strong>
+      </div>
+    </aside>
+
+    <div class="content-stage">
+      <div class="unified-cocoa-shell">
+        <header class="topbar">
+          <span class="topbar-spacer" aria-hidden="true"></span>
+          <h1 class="main-title">
+            <i data-lucide="egg" style="color: #d97706;"></i>
+            Hello! Welcome To Your Smart Brooder
+          </h1>
+          <div class="status-pill">
+            <span class="dot"></span>
+            <span id="syncStatus">--</span>
           </div>
+        </header>
 
-          <div class="card metric-card" style="--metric-color: var(--accent-olive);">
-            <div class="metric-title">
-              <i data-lucide="gauge" style="color: #4d7c0f;"></i>
-              Suhu Acuan
-            </div>
-            <div class="gauge-box">
-              <canvas id="setpointGauge" width="196" height="98"></canvas>
-              <div class="gauge-scale">
-                <span>0°</span>
-                <span id="gaugeMaxLabel">37.5°</span>
-              </div>
-              <div class="gauge-setpoint-readout" id="setpointVal">-- °C</div>
-              <div class="gauge-status" id="gaugeStatus">--</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="pair-row">
-          <div class="card metric-card centered-metric" style="--metric-color: var(--accent-rose);">
-            <div class="metric-title">
-              <i data-lucide="alert-triangle" style="color: #be123c;"></i>
-              Error Suhu
-            </div>
-            <div class="metric-value" id="errorVal">-- °C</div>
-          </div>
-
-          <div class="card metric-card centered-metric" style="--metric-color: var(--accent-caramel);">
-            <div class="metric-title">
-              <i data-lucide="sliders" style="color: #b45309;"></i>
-              Duty Cycle PWM
-            </div>
-            <div class="metric-value" id="pwmVal">--</div>
-          </div>
-        </div>
-
-        <div class="pair-row">
-          <div class="card metric-card centered-metric" style="--metric-color: var(--accent-sky);">
-            <div class="metric-title">
-              <i data-lucide="droplets" style="color: #0284c7;"></i>
-              Kelembaban Udara
-            </div>
-            <div class="metric-value" id="humidityVal">-- %</div>
-          </div>
-
-          <div class="card metric-card centered-metric hatch-day-card" style="--metric-color: var(--accent-amber);">
-            <div class="metric-title">
-              <i data-lucide="calendar-clock" style="color: #d97706;"></i>
-              Hari Penetasan
-            </div>
-            <div class="nest-illustration-wrap" aria-hidden="true">
-              <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
-                <path d="M34 74 L16 64 L38 66 L26 52 L46 60 L42 44 L56 57 L60 40 L68 55 L78 39 L82 54 L96 42 L96 56 L112 45 L108 58 L126 48 L118 60 L138 52 L126 63 L148 56 L132 66 L154 62 L134 70 L158 72 L134 76 L152 84 L126 82 L140 94 L114 88 L124 100 L98 92 L102 105 L80 94 L76 107 L60 94 L50 106 L44 92 L28 100 L34 86 L16 88 Z"
-                      fill="#e68a00" stroke="#5c2d0c" stroke-width="3" stroke-linejoin="round"/>
-                <ellipse cx="78" cy="64" rx="22" ry="30" transform="rotate(-14 78 64)"
-                         fill="#fff5e6" stroke="#5c2d0c" stroke-width="3"/>
-                <ellipse cx="71" cy="53" rx="6" ry="11" transform="rotate(-18 71 53)"
-                         fill="#ffffff" opacity="0.85"/>
-                <ellipse cx="136" cy="63" rx="20" ry="28" transform="rotate(16 136 63)"
-                         fill="#f7e3c6" stroke="#5c2d0c" stroke-width="3"/>
-                <ellipse cx="131" cy="52" rx="5" ry="9" transform="rotate(14 131 52)"
-                         fill="#fffdf9" opacity="0.75"/>
-                <path d="M89 66 C91 49, 105 41, 117 45 C129 49, 134 65, 128 84 L92 84 C88 78, 88 71, 89 66 Z"
-                      fill="#fff8ee" stroke="#5c2d0c" stroke-width="3" stroke-linejoin="round"/>
-                <polyline points="90,66 99,62 107,69 116,61 124,67 130,63"
-                          fill="none" stroke="#5c2d0c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <ellipse cx="101" cy="53" rx="4.5" ry="8" transform="rotate(-12 101 53)"
-                         fill="#ffffff" opacity="0.85"/>
-                <path d="M22 76 L42 82 L26 90 L48 92 L34 103 L58 98 L48 111 L72 101 L66 115 L88 103 L86 118 L106 104 L110 118 L124 103 L134 115 L142 100 L156 110 L158 95 L176 102 L168 88 L190 91 L174 80 L196 76 L172 72 L188 64 L164 70 L144 77 L122 81 L104 82 L84 80 L62 77 L42 73 Z"
-                      fill="#ff9f1a" stroke="#5c2d0c" stroke-width="3" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="metric-value" id="dayProgress">--</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="right-column">
-        <div class="card">
-          <h2 class="section-heading centered">
-            <i data-lucide="calendar-days" style="color: #b45309;"></i>
-            Pengaturan Waktu Penetasan &amp; Estimasi Telur Menetas
-          </h2>
-
-          <div class="hatch-top-row">
-            <div class="field-group">
-              <label class="field-label" for="dayOneInput">
-                <i data-lucide="calendar-plus" style="color: #0284c7;"></i>
-                Kapan Kamu Memasukkan Telur
-              </label>
-              <input type="date" id="dayOneInput" onchange="previewCalendars()" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="hatchDaysInput">
-                <i data-lucide="hourglass" style="color: #d97706;"></i>
-                Durasi Menetas (Hari)
-              </label>
-              <input type="number" id="hatchDaysInput" value="21" min="1" max="120" oninput="previewCalendars()" />
-            </div>
-            <div class="field-group">
-              <button class="btn btn-primary" onclick="saveSettings()">
-                <i data-lucide="save" style="color: #fde68a;"></i>
-                Simpan
-              </button>
-            </div>
-          </div>
-
-          <div class="calendar-split">
-            <div class="cal-box">
-              <div class="cal-header">
-                <span>
-                  <i data-lucide="egg" style="color: #fcd34d;"></i>
-                  Kapan Kamu Memasukkan Telur
-                </span>
-                <span id="inBadge">Day 1</span>
-              </div>
-              <div class="cal-body">
-                <div class="cal-day-badge">
-                  <span class="cal-day-num" id="inDayNum">--</span>
-                  <span class="cal-weekday" id="inWeekday">---</span>
+        <main class="main-layout">
+          <section class="left-column">
+            <div class="pair-row">
+              <div class="card metric-card centered-metric" style="--metric-color: var(--accent-amber);">
+                <div class="metric-title">
+                  <i data-lucide="thermometer" style="color: #ea580c;"></i>
+                  Suhu Aktual
                 </div>
-                <div class="cal-meta">
-                  <span class="cal-month-year" id="inMonthYear">--</span>
-                  <span class="cal-sub" id="inFullDate">--</span>
+                <div class="metric-value" id="dsTemp">-- °C</div>
+              </div>
+
+              <div class="card metric-card" style="--metric-color: var(--accent-olive);">
+                <div class="metric-title">
+                  <i data-lucide="gauge" style="color: #4d7c0f;"></i>
+                  Suhu Acuan
+                </div>
+                <div class="gauge-box">
+                  <canvas id="setpointGauge" width="196" height="98"></canvas>
+                  <div class="gauge-scale">
+                    <span>0°</span>
+                    <span id="gaugeMaxLabel">37.5°</span>
+                  </div>
+                  <div class="gauge-setpoint-readout" id="setpointVal">-- °C</div>
+                  <div class="gauge-status" id="gaugeStatus">--</div>
                 </div>
               </div>
             </div>
 
-            <div class="cal-box">
-              <div class="cal-header harvest">
-                <span>
-                  <i data-lucide="calendar-check" style="color: #86efac;"></i>
-                  Estimasi Telur Menetas
-                </span>
-                <span id="outBadge">Est.</span>
+            <div class="pair-row">
+              <div class="card metric-card centered-metric" style="--metric-color: var(--accent-rose);">
+                <div class="metric-title">
+                  <i data-lucide="alert-triangle" style="color: #be123c;"></i>
+                  Error Suhu
+                </div>
+                <div class="metric-value" id="errorVal">-- °C</div>
               </div>
-              <div class="cal-body">
-                <div class="cal-day-badge">
-                  <span class="cal-day-num" id="outDayNum">--</span>
-                  <span class="cal-weekday" id="outWeekday">---</span>
+
+              <div class="card metric-card centered-metric" style="--metric-color: var(--accent-caramel);">
+                <div class="metric-title">
+                  <i data-lucide="sliders" style="color: #b45309;"></i>
+                  Duty Cycle PWM
                 </div>
-                <div class="cal-meta">
-                  <span class="cal-month-year" id="outMonthYear">--</span>
-                  <span class="cal-sub" id="outFullDate">--</span>
-                </div>
+                <div class="metric-value" id="pwmVal">--</div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div class="charts-grid">
-          <div class="card chart-card">
-            <div class="chart-header">
-              <h2 class="section-heading">
-                <i data-lucide="thermometer-sun" style="color: #ea580c;"></i>
-                Grafik Perubahan Suhu
+            <div class="pair-row">
+              <div class="card metric-card centered-metric" style="--metric-color: var(--accent-sky);">
+                <div class="metric-title">
+                  <i data-lucide="droplets" style="color: #0284c7;"></i>
+                  Kelembaban Udara
+                </div>
+                <div class="metric-value" id="humidityVal">-- %</div>
+              </div>
+
+              <div class="card metric-card centered-metric hatch-day-card" style="--metric-color: var(--accent-amber);">
+                <div class="metric-title">
+                  <i data-lucide="calendar-clock" style="color: #d97706;"></i>
+                  Hari Penetasan
+                </div>
+                <div class="nest-illustration-wrap" aria-hidden="true">
+                  <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M34 74 L16 64 L38 66 L26 52 L46 60 L42 44 L56 57 L60 40 L68 55 L78 39 L82 54 L96 42 L96 56 L112 45 L108 58 L126 48 L118 60 L138 52 L126 63 L148 56 L132 66 L154 62 L134 70 L158 72 L134 76 L152 84 L126 82 L140 94 L114 88 L124 100 L98 92 L102 105 L80 94 L76 107 L60 94 L50 106 L44 92 L28 100 L34 86 L16 88 Z"
+                          fill="#e68a00" stroke="#5c2d0c" stroke-width="3" stroke-linejoin="round"/>
+                    <ellipse cx="78" cy="64" rx="22" ry="30" transform="rotate(-14 78 64)"
+                             fill="#fff5e6" stroke="#5c2d0c" stroke-width="3"/>
+                    <ellipse cx="71" cy="53" rx="6" ry="11" transform="rotate(-18 71 53)"
+                             fill="#ffffff" opacity="0.85"/>
+                    <ellipse cx="136" cy="63" rx="20" ry="28" transform="rotate(16 136 63)"
+                             fill="#f7e3c6" stroke="#5c2d0c" stroke-width="3"/>
+                    <ellipse cx="131" cy="52" rx="5" ry="9" transform="rotate(14 131 52)"
+                             fill="#fffdf9" opacity="0.75"/>
+                    <path d="M89 66 C91 49, 105 41, 117 45 C129 49, 134 65, 128 84 L92 84 C88 78, 88 71, 89 66 Z"
+                          fill="#fff8ee" stroke="#5c2d0c" stroke-width="3" stroke-linejoin="round"/>
+                    <polyline points="90,66 99,62 107,69 116,61 124,67 130,63"
+                              fill="none" stroke="#5c2d0c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <ellipse cx="101" cy="53" rx="4.5" ry="8" transform="rotate(-12 101 53)"
+                             fill="#ffffff" opacity="0.85"/>
+                    <path d="M22 76 L42 82 L26 90 L48 92 L34 103 L58 98 L48 111 L72 101 L66 115 L88 103 L86 118 L106 104 L110 118 L124 103 L134 115 L142 100 L156 110 L158 95 L176 102 L168 88 L190 91 L174 80 L196 76 L172 72 L188 64 L164 70 L144 77 L122 81 L104 82 L84 80 L62 77 L42 73 Z"
+                          fill="#ff9f1a" stroke="#5c2d0c" stroke-width="3" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="metric-value" id="dayProgress">--</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="right-column">
+            <div class="card">
+              <h2 class="section-heading centered">
+                <i data-lucide="calendar-days" style="color: #b45309;"></i>
+                Pengaturan Waktu Penetasan &amp; Estimasi Telur Menetas
               </h2>
-              <button class="btn btn-excel" onclick="downloadExcel('suhu')">
-                <i data-lucide="file-spreadsheet" style="color: #fef08a;"></i>
-                Unduh Data
-              </button>
-            </div>
-            <div class="chart-wrap">
-              <canvas id="tempChart"></canvas>
-            </div>
-          </div>
 
-          <div class="card chart-card">
-            <div class="chart-header">
-              <h2 class="section-heading">
-                <i data-lucide="droplets" style="color: #0284c7;"></i>
-                Grafik Kelembaban Udara
-              </h2>
-              <button class="btn btn-excel" onclick="downloadExcel('kelembaban')">
-                <i data-lucide="file-spreadsheet" style="color: #fef08a;"></i>
-                Unduh Data
-              </button>
+              <div class="hatch-top-row">
+                <div class="field-group">
+                  <label class="field-label" for="dayOneInput">
+                    <i data-lucide="calendar-plus" style="color: #0284c7;"></i>
+                    Kapan Kamu Memasukkan Telur
+                  </label>
+                  <input type="date" id="dayOneInput" onchange="previewCalendars()" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="hatchDaysInput">
+                    <i data-lucide="hourglass" style="color: #d97706;"></i>
+                    Durasi Menetas (Hari)
+                  </label>
+                  <input type="number" id="hatchDaysInput" value="21" min="1" max="120" oninput="previewCalendars()" />
+                </div>
+                <div class="field-group">
+                  <button class="btn btn-primary" onclick="saveSettings()">
+                    <i data-lucide="save" style="color: #fde68a;"></i>
+                    Simpan
+                  </button>
+                </div>
+              </div>
+
+              <div class="calendar-split">
+                <div class="cal-box">
+                  <div class="cal-header">
+                    <span>
+                      <i data-lucide="egg" style="color: #fcd34d;"></i>
+                      Kapan Kamu Memasukkan Telur
+                    </span>
+                    <span id="inBadge">Day 1</span>
+                  </div>
+                  <div class="cal-body">
+                    <div class="cal-day-badge">
+                      <span class="cal-day-num" id="inDayNum">--</span>
+                      <span class="cal-weekday" id="inWeekday">---</span>
+                    </div>
+                    <div class="cal-meta">
+                      <span class="cal-month-year" id="inMonthYear">--</span>
+                      <span class="cal-sub" id="inFullDate">--</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cal-box">
+                  <div class="cal-header harvest">
+                    <span>
+                      <i data-lucide="calendar-check" style="color: #86efac;"></i>
+                      Estimasi Telur Menetas
+                    </span>
+                    <span id="outBadge">Est.</span>
+                  </div>
+                  <div class="cal-body">
+                    <div class="cal-day-badge">
+                      <span class="cal-day-num" id="outDayNum">--</span>
+                      <span class="cal-weekday" id="outWeekday">---</span>
+                    </div>
+                    <div class="cal-meta">
+                      <span class="cal-month-year" id="outMonthYear">--</span>
+                      <span class="cal-sub" id="outFullDate">--</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="chart-wrap">
-              <canvas id="humidityChart"></canvas>
+
+            <div class="charts-grid">
+              <div class="card chart-card">
+                <div class="chart-header">
+                  <h2 class="section-heading">
+                    <i data-lucide="thermometer-sun" style="color: #ea580c;"></i>
+                    Grafik Perubahan Suhu
+                  </h2>
+                  <button class="btn btn-excel" onclick="downloadExcel('suhu')">
+                    <i data-lucide="file-spreadsheet" style="color: #fef08a;"></i>
+                    Unduh Data
+                  </button>
+                </div>
+                <div class="chart-wrap">
+                  <canvas id="tempChart"></canvas>
+                </div>
+              </div>
+
+              <div class="card chart-card">
+                <div class="chart-header">
+                  <h2 class="section-heading">
+                    <i data-lucide="droplets" style="color: #0284c7;"></i>
+                    Grafik Kelembaban Udara
+                  </h2>
+                  <button class="btn btn-excel" onclick="downloadExcel('kelembaban')">
+                    <i data-lucide="file-spreadsheet" style="color: #fef08a;"></i>
+                    Unduh Data
+                  </button>
+                </div>
+                <div class="chart-wrap">
+                  <canvas id="humidityChart"></canvas>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
-    </main>
+          </section>
+        </main>
+      </div>
+    </div>
   </div>
 
   <script>
     const SUPABASE_URL = "https://zwwcgjkvmyorplesjseu.supabase.co";
-    const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const SUPABASE_KEY = "Ysb_publishable_tEWUGOYj8PQZQj1AKSi3Ug_WPPjrFXf";
     const MAX_SETPOINT_GAUGE = 37.5;
     let latestRows = [];
     let tempChart;
@@ -1021,8 +1219,8 @@
         const res = await fetch(`${SUPABASE_URL}/rest/v1/incubator_settings?id=eq.1&select=*`, { headers });
         const data = await res.json();
         if (data && data[0]) {
-          document.getElementById("dayOneInput").value = data[0].day_one;
-          document.getElementById("hatchDaysInput").value = data[0].hatch_days;
+          if (data[0].day_one) document.getElementById("dayOneInput").value = data[0].day_one;
+          if (data[0].hatch_days) document.getElementById("hatchDaysInput").value = data[0].hatch_days;
           previewCalendars();
         }
       } catch (err) {
@@ -1041,6 +1239,21 @@
         body: JSON.stringify({ day_one: dayOne, hatch_days: hatchDays })
       });
       previewCalendars();
+    }
+
+    function downloadExcel(type) {
+      if (!latestRows.length || typeof XLSX === "undefined") return;
+      const exportData = latestRows.slice().reverse().map((r) => ({
+        Waktu: r.created_at ? new Date(r.created_at).toLocaleString("id-ID") : "-",
+        Suhu_Aktual_C: r.ds_temp ?? "",
+        Suhu_Acuan_C: r.setpoint ?? MAX_SETPOINT_GAUGE,
+        PWM_0_255: r.pwm_output ?? "",
+        Kelembaban_Persen: r.humidity ?? ""
+      }));
+      const ws = XLSX.utils.json_to_sheet(exportData);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, type === "suhu" ? "Suhu" : "Kelembaban");
+      XLSX.writeFile(wb, `smart_brooder_${type}.xlsx`);
     }
 
     async function loadSensorData() {
@@ -1075,68 +1288,38 @@
         document.getElementById("humidityVal").innerText =
           newest.humidity !== null && newest.humidity !== undefined ? `${Number(newest.humidity).toFixed(1)} %` : "-- %";
 
-        document.getElementById("syncStatus").innerText =
-          new Date(newest.created_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-
-        const ascRows = [...rows].reverse();
-        const labels = ascRows.map(r =>
-          new Date(r.created_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+        const chrono = rows.slice().reverse();
+        const labels = chrono.map((r) =>
+          r.created_at ? new Date(r.created_at).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : ""
         );
 
-        tempChart.data.labels = labels;
-        tempChart.data.datasets[0].data = ascRows.map(r => r.ds_temp);
-        tempChart.data.datasets[1].data = ascRows.map(r => r.setpoint ?? MAX_SETPOINT_GAUGE);
-        tempChart.update();
+        if (tempChart) {
+          tempChart.data.labels = labels;
+          tempChart.data.datasets[0].data = chrono.map((r) => (r.ds_temp !== null && r.ds_temp !== undefined ? Number(r.ds_temp) : null));
+          tempChart.data.datasets[1].data = chrono.map((r) => (r.setpoint !== null && r.setpoint !== undefined ? Number(r.setpoint) : sp));
+          tempChart.update();
+        }
 
-        humidityChart.data.labels = labels;
-        humidityChart.data.datasets[0].data = ascRows.map(r => r.humidity ?? null);
-        humidityChart.update();
+        if (humidityChart) {
+          humidityChart.data.labels = labels;
+          humidityChart.data.datasets[0].data = chrono.map((r) => (r.humidity !== null && r.humidity !== undefined ? Number(r.humidity) : null));
+          humidityChart.update();
+        }
+
+        document.getElementById("syncStatus").innerText =
+          newest.created_at ? `Live • ${new Date(newest.created_at).toLocaleTimeString("id-ID")}` : "Terhubung";
       } catch (err) {
         console.error(err);
+        document.getElementById("syncStatus").innerText = "Cek Koneksi";
       }
     }
 
-    function downloadExcel(mode = "all") {
-      if (!latestRows.length) return;
-      const formatted = [...latestRows].reverse().map(r => {
-        const tempNum = r.ds_temp !== null && r.ds_temp !== undefined ? Number(r.ds_temp) : null;
-        const spNum = r.setpoint !== null && r.setpoint !== undefined ? Number(r.setpoint) : MAX_SETPOINT_GAUGE;
-        if (mode === "suhu") {
-          return {
-            Waktu: new Date(r.created_at).toLocaleString("id-ID"),
-            Suhu_Aktual_C: tempNum,
-            Suhu_Acuan_C: spNum,
-            Error_Suhu_C: tempNum !== null ? Number((spNum - tempNum).toFixed(2)) : ""
-          };
-        }
-        if (mode === "kelembaban") {
-          return {
-            Waktu: new Date(r.created_at).toLocaleString("id-ID"),
-            Kelembaban_Udara_Persen: r.humidity ?? ""
-          };
-        }
-        return {
-          Waktu: new Date(r.created_at).toLocaleString("id-ID"),
-          Suhu_Aktual_C: tempNum,
-          Suhu_Acuan_C: spNum,
-          Error_Suhu_C: tempNum !== null ? Number((spNum - tempNum).toFixed(2)) : "",
-          Duty_Cycle_PWM_0_255: r.pwm_output ?? 0,
-          Kelembaban_Udara_Persen: r.humidity ?? ""
-        };
-      });
-      const ws = XLSX.utils.json_to_sheet(formatted);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Data");
-      const suffix = mode === "suhu" ? "_suhu" : mode === "kelembaban" ? "_kelembaban" : "";
-      XLSX.writeFile(wb, `data_smart_brooder${suffix}.xlsx`);
-    }
-
-    lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
     initCharts();
     drawSetpointGauge(null, MAX_SETPOINT_GAUGE);
     loadSettings();
     loadSensorData();
-    setInterval(loadSensorData, 20000);
+    setInterval(loadSensorData, 5000);
   </script>
 </body>
 </html>

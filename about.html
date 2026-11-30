@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Info Telur &amp; Alat — Smart Brooder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --page-bright: #fffdf9;
+      --page-soft: #f8f1e5;
+      --cocoa-soft: #ead6be;
+      --cocoa-soft-bottom: #e0c7a8;
+      --cocoa-border: rgba(140, 88, 40, 0.24);
+      --caramel-top: #a86425;
+      --caramel-bottom: #6e3c10;
+      --caramel-hover: rgba(255, 248, 238, 0.14);
+      --caramel-active: #fff8ee;
+      --caramel-active-text: #4a2608;
+      --caramel-border: rgba(255, 244, 226, 0.22);
+      --egg-brown: #8c5828;
+      --egg-brown-dark: #4a2c11;
+      --card-bg: #fffdf9;
+      --card-soft: #f5ead8;
+      --border-shell: rgba(140, 88, 40, 0.24);
+      --text-primary: #2d1b0c;
+      --text-muted: #6e5034;
+      --accent-amber: #d97706;
+      --accent-brown: #9a5b13;
+      --accent-olive: #4d7c0f;
+      --accent-caramel: #b45309;
+      --accent-rose: #be123c;
+      --accent-sky: #0284c7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, #ffffff 0%, transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(239, 224, 200, 0.7), transparent 50%),
+        linear-gradient(160deg, var(--page-bright) 0%, var(--page-soft) 100%);
+      color: var(--text-primary);
+    }
+
+    .app-frame {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Sidebar coklat karamel penuh dari atas ke bawah */
+    .side-navbar {
+      width: 242px;
+      flex-shrink: 0;
+      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: stretch;
+      background: linear-gradient(180deg, var(--caramel-top) 0%, var(--caramel-bottom) 100%);
+      color: #fff8ee;
+      border-right: 1px solid rgba(74, 38, 8, 0.35);
+      padding: 22px 16px;
+      box-shadow: 6px 0 24px rgba(74, 44, 17, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav-top {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 16px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: #fff8ee;
+      border-bottom: 1px dashed var(--caramel-border);
+    }
+
+    .nav-brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 248, 238, 0.16);
+      border: 1px solid var(--caramel-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255, 244, 226, 0.82);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: rgba(255, 248, 238, 0.88);
+      background: transparent;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: #ffffff;
+      background: var(--caramel-hover);
+      border-color: var(--caramel-border);
+    }
+
+    .nav-link.active {
+      color: var(--caramel-active-text);
+      background: var(--caramel-active);
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(45, 22, 4, 0.25);
+    }
+
+    .nav-link i {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .nav-footer-note {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(45, 22, 4, 0.24);
+      border: 1px solid var(--caramel-border);
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: rgba(255, 248, 238, 0.88);
+    }
+
+    /* Area utama memenuhi tinggi layar */
+    .content-stage {
+      flex: 1;
+      min-width: 0;
+      min-height: 100vh;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .unified-cocoa-shell {
+      width: 100%;
+      flex: 1;
+      padding: 20px 22px;
+      border-radius: 22px;
+      background: linear-gradient(165deg, var(--cocoa-soft) 0%, var(--cocoa-soft-bottom) 100%);
+      border: 1px solid var(--cocoa-border);
+      box-shadow: 0 12px 30px rgba(74, 44, 17, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-shell);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(74, 44, 17, 0.05);
+    }
+
+    .topbar-spacer {
+      display: block;
+    }
+
+    h1.main-title {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--egg-brown-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .topbar .badge-pill {
+      justify-self: end;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(140, 88, 40, 0.12);
+      border: 1px solid rgba(140, 88, 40, 0.28);
+      color: var(--egg-brown-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .info-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--border-shell);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgba(74, 44, 17, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: var(--card-accent, var(--egg-brown));
+    }
+
+    .card-full {
+      grid-column: 1 / -1;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--egg-brown-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title i {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .lead-text {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .fact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fact-item {
+      background: var(--card-soft);
+      border: 1px solid rgba(140, 88, 40, 0.18);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .fact-head {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--egg-brown-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fact-desc {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .mono-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(140, 88, 40, 0.12);
+      color: var(--egg-brown-dark);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .spec-box {
+      background: var(--card-soft);
+      border: 1px solid rgba(140, 88, 40, 0.2);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .spec-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    .spec-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--egg-brown-dark);
+    }
+
+    .spec-note {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 1180px) {
+      .specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1020px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .topbar-spacer {
+        display: none;
+      }
+      .topbar .badge-pill {
+        justify-self: center;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .app-frame {
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .side-navbar {
+        width: 100%;
+        min-height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid rgba(74, 38, 8, 0.35);
+        padding: 12px 14px;
+        gap: 10px;
+      }
+      .nav-top {
+        gap: 10px;
+      }
+      .nav-brand {
+        border-bottom: none;
+        padding: 2px 4px;
+      }
+      .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .nav-footer-note {
+        display: none;
+      }
+      .content-stage {
+        min-height: auto;
+        padding: 14px 12px 20px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .unified-cocoa-shell {
+        padding: 14px;
+        border-radius: 18px;
+      }
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <aside class="side-navbar" aria-label="Navigasi Halaman">
+      <div class="nav-top">
+        <a href="index.html" class="nav-brand">
+          <span class="nav-brand-icon">
+            <i data-lucide="flame" style="color: #fcd34d;"></i>
+          </span>
+          <span>
+            Smart Brooder
+            <span class="nav-brand-sub">ESP32 + SSR + Supabase</span>
+          </span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="data.html" class="nav-link">
+            <i data-lucide="table"></i>
+            <span>Tabel Data</span>
+          </a>
+          <a href="about.html" class="nav-link active">
+            <i data-lucide="book-open"></i>
+            <span>Info Telur &amp; Alat</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="nav-footer-note">
+        Folder: <strong>Dokumen/Brooder/HTML/</strong>
+      </div>
+    </aside>
+
+    <div class="content-stage">
+      <div class="unified-cocoa-shell">
+        <header class="topbar">
+          <span class="topbar-spacer" aria-hidden="true"></span>
+          <h1 class="main-title">
+            <i data-lucide="book-open" style="color: #9a5b13;"></i>
+            Informasi Telur, Fakta &amp; Tentang Alat
+          </h1>
+          <div class="badge-pill">
+            <i data-lucide="sparkles" style="width: 14px; height: 14px; color: #d97706;"></i>
+            <span>Panduan &amp; Spesifikasi</span>
+          </div>
+        </header>
+
+        <main class="info-grid">
+          <!-- Bagian Informasi & Fakta Telur -->
+          <section class="card" style="--card-accent: var(--accent-amber);">
+            <h2 class="section-title">
+              <i data-lucide="egg" style="color: #d97706;"></i>
+              Informasi &amp; Fakta Penetasan Telur
+            </h2>
+            <p class="lead-text">
+              Kestabilan suhu dan kelembaban udara sangat menentukan perkembangan embrio sejak hari pertama hingga waktu menetas.
+            </p>
+            <ul class="fact-list">
+              <li class="fact-item">
+                <span class="fact-head">Suhu Acuan Umum (~37.5 °C)</span>
+                <span class="fact-desc">Kisaran suhu sekitar 37.5 °C sering dijadikan acuan dasar inkubasi telur unggas; fluktuasi besar atau <em>overshoot</em> berlebih berisiko mengganggu perkembangan embrio.</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-head">Masa Inkubasi &amp; Estimasi Hari</span>
+                <span class="fact-desc">Telur ayam umumnya memerlukan waktu sekitar 21 hari (bisa disesuaikan di menu pengaturan tanggal masuk telur pada dashboard).</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-head">Kelembaban Udara &amp; Sirkulasi</span>
+                <span class="fact-desc">Kelembaban membantu menjaga keseimbangan penguapan cairan telur dan mencegah cangkang mengering terlalu cepat saat fase penetasan.</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-head">Pembalikan Telur &amp; Fase Menetas</span>
+                <span class="fact-desc">Pada fase inkubasi awal hingga menjelang hari-hari akhir, pembalikan berkala membantu mencegah embrio menempel pada membran cangkang, lalu dihentikan menjelang menetas.</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Bagian Tentang Alat & Kontrol -->
+          <section class="card" style="--card-accent: var(--accent-olive);">
+            <h2 class="section-title">
+              <i data-lucide="cpu" style="color: #4d7c0f;"></i>
+              Tentang Alat Smart Brooder
+            </h2>
+            <p class="lead-text">
+              Sistem menggantikan pengaturan pemanas manual dengan kendali otomatis berbasis mikrokontroler dan pencatatan data terpusat.
+            </p>
+            <ul class="fact-list">
+              <li class="fact-item">
+                <span class="fact-head">Kontrol PID Time-Proportioned untuk SSR-DA</span>
+                <span class="fact-desc">Output PID (<span class="mono-tag">0–255</span>) diterjemahkan ke jendela siklus waktu (sekitar 2–5 detik) agar cocok untuk <span class="mono-tag">SSR-DA</span> pada beban AC 220V.</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-head">Jalur Daya Aman (SMPS + Buck Converter)</span>
+                <span class="fact-desc">SMPS 12V 3A menyuplai daya DC dan diturunkan melalui <em>buck converter</em> ke 5V untuk ESP32 serta sensor agar tegangan tetap stabil.</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-head">Single Source of Truth via Supabase</span>
+                <span class="fact-desc">Log pembacaan disimpan pada <span class="mono-tag">sensor_logs</span> dan jadwal penetasan pada <span class="mono-tag">incubator_settings</span> sehingga web dan perangkat tetap sinkron.</span>
+              </li>
+              <li class="fact-item">
+                <span class="fact-head">Antarmuka Multi-Halaman</span>
+                <span class="fact-desc">Terdiri dari <span class="mono-tag">index.html</span> (dashboard &amp; grafik), <span class="mono-tag">data.html</span> (tabel riwayat), dan <span class="mono-tag">about.html</span> (informasi telur &amp; alat).</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Ringkasan Komponen Utama -->
+          <section class="card card-full" style="--card-accent: var(--accent-caramel);">
+            <h2 class="section-title">
+              <i data-lucide="layers" style="color: #b45309;"></i>
+              Ringkasan Komponen &amp; Peran Sistem
+            </h2>
+            <div class="specs-grid">
+              <div class="spec-box">
+                <span class="spec-label">Mikrokontroler</span>
+                <span class="spec-value">ESP32</span>
+                <span class="spec-note">Membaca sensor suhu &amp; kelembaban, menghitung PID, serta mengirim log ke cloud.</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Sakelar Pemanas AC</span>
+                <span class="spec-value">SSR-DA (DC-AC)</span>
+                <span class="spec-note">Dikendalikan sinyal DC dari ESP32 untuk mengatur pemanas AC secara senyap dan aman.</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Catu Daya</span>
+                <span class="spec-value">SMPS 12V 3A + Buck</span>
+                <span class="spec-note">Menyediakan daya DC stabil dan menurunkan 12V ke 5V untuk modul kontrol &amp; sensor.</span>
+              </div>
+              <div class="spec-box">
+                <span class="spec-label">Cloud Database</span>
+                <span class="spec-value">Supabase</span>
+                <span class="spec-note">Menyimpan riwayat <span class="mono-tag">sensor_logs</span> dan pengaturan <span class="mono-tag">incubator_settings</span>.</span>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
