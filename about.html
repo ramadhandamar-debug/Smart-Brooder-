@@ -177,6 +177,7 @@
       margin: 0 auto;
     }
 
+    /* 5. Header diperbesar & tanpa subjudul panjang */
     .ipb-header {
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border-shell);
@@ -184,7 +185,7 @@
     }
 
     .ipb-kicker {
-      font-size: 0.8rem;
+      font-size: 0.86rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -194,33 +195,25 @@
 
     .ipb-title {
       margin: 0;
-      font-size: clamp(1.7rem, 2.6vw, 2.25rem);
+      font-size: clamp(2.05rem, 3.2vw, 2.75rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       color: var(--egg-brown-dark);
-      line-height: 1.18;
+      line-height: 1.15;
     }
 
-    .ipb-subtitle {
-      margin: 8px 0 0;
-      font-size: 1.02rem;
-      line-height: 1.58;
-      color: var(--text-muted);
-      max-width: 82ch;
-    }
-
-    /* 1. Shortcut 4 bagian rata kanan ke kiri, tanpa border, tanpa nomor, pakai underline */
+    /* 1. Shortcut 4 bagian rata tengah, tanpa border, tanpa nomor, pakai underline */
     .shortcut-underline-nav {
       display: flex;
       flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 26px;
+      justify-content: center;
+      gap: 28px;
       margin-bottom: 24px;
     }
 
     .shortcut-underline-link {
       text-decoration: none;
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--egg-brown-dark);
       padding-bottom: 4px;
@@ -249,7 +242,7 @@
       order: -1;
     }
 
-    /* 2. Layout khusus bagian pertama: foto besar di atas, informasi di bawah */
+    /* Layout khusus bagian pertama: foto besar di atas, informasi di bawah */
     .story-row.top-photo-layout {
       display: flex;
       flex-direction: column;
@@ -279,21 +272,6 @@
       color: var(--row-accent, var(--egg-brown-dark));
       padding-bottom: 8px;
       border-bottom: 2px solid var(--row-accent, var(--egg-brown-dark));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .slide-counter {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--egg-brown-dark);
-      background: var(--card-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
     }
 
     /* Slider informasi tanpa border / tanpa kotak coklat di samping */
@@ -362,6 +340,13 @@
       margin-top: 14px;
     }
 
+    .photo-dots-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
     .slide-btn-group {
       display: flex;
       gap: 10px;
@@ -410,7 +395,7 @@
       transform: scale(1.22);
     }
 
-    /* Slider foto otomatis + manual */
+    /* Slider foto otomatis + manual (bisa digeser & klik bulatan tanpa tombol Prev/Next) */
     .story-media {
       margin: 0;
       min-width: 0;
@@ -424,6 +409,11 @@
       scrollbar-width: none;
       border-radius: 14px;
       background: var(--card-soft);
+      cursor: grab;
+    }
+
+    .photo-viewport:active {
+      cursor: grabbing;
     }
 
     .photo-viewport::-webkit-scrollbar {
@@ -447,6 +437,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      user-select: none;
     }
 
     .photo-fallback {
@@ -519,9 +510,6 @@
         width: 100%;
         padding: 18px 14px 40px;
       }
-      .shortcut-underline-nav {
-        justify-content: flex-start;
-      }
     }
   </style>
 </head>
@@ -561,15 +549,13 @@
 
   <main class="editorial-main">
     <div class="editorial-wrap">
+      <!-- 5. Header diperbesar & tanpa subjudul panjang -->
       <header class="ipb-header">
         <div class="ipb-kicker">Smart Brooder · Panduan &amp; Spesifikasi</div>
         <h1 class="ipb-title">Informasi Telur, Fakta &amp; Tentang Alat</h1>
-        <p class="ipb-subtitle">
-          Kestabilan suhu dan kelembaban udara menentukan perkembangan embrio sejak hari pertama hingga menetas serta arsitektur kontrol otomatis Smart Brooder.
-        </p>
       </header>
 
-      <!-- 1. Shortcut 4 bagian rata kanan ke kiri: tanpa border, tanpa nomor, pakai underline -->
+      <!-- 1. Shortcut 4 bagian rata tengah, tanpa border, tanpa nomor, pakai underline -->
       <nav class="shortcut-underline-nav" aria-label="Navigasi Bagian">
         <a href="#sec-fakta" class="shortcut-underline-link">Suhu &amp; Fakta Telur</a>
         <a href="#sec-jenis" class="shortcut-underline-link">Jenis, Waktu &amp; Perlakuan</a>
@@ -594,23 +580,13 @@
               <div class="photo-fallback" style="display:none;">Foto Fase Menetas<br>(<code>image_f927a1.jpg</code>)</div>
             </div>
           </div>
-          <div class="slide-controls">
-            <div class="slide-btn-group">
-              <button type="button" class="slide-btn" data-photo-prev="fakta">Prev</button>
-              <button type="button" class="slide-btn" data-photo-next="fakta">Next</button>
-            </div>
+          <div class="photo-dots-bar">
             <div class="slide-dots" data-photo-dots="fakta"></div>
           </div>
-          <figcaption class="story-caption">
-            Penataan telur di jalur rak memudahkan pengecekan kondisi telur dan menjaga jarak sirkulasi udara.
-          </figcaption>
         </figure>
 
         <div>
-          <h2 class="story-heading">
-            <span>Informasi &amp; Fakta Penetasan Telur</span>
-            <span class="slide-counter" data-counter="fakta">1 / 4</span>
-          </h2>
+          <h2 class="story-heading">Informasi &amp; Fakta Penetasan Telur</h2>
 
           <div class="info-viewport" data-info-slider="fakta">
             <article class="info-slide-item">
@@ -663,10 +639,7 @@
       <!-- BLOK 2: FOTO KIRI | SLIDE INFORMASI (JENIS TELUR, WAKTU PENETASAN & PERLAKUANNYA) -->
       <section class="story-row photo-left" id="sec-jenis" style="--row-accent: var(--accent-terracotta);">
         <div>
-          <h2 class="story-heading">
-            <span>Perbedaan Waktu Penetasan &amp; Perlakuan</span>
-            <span class="slide-counter" data-counter="jenis">1 / 4</span>
-          </h2>
+          <h2 class="story-heading">Perbedaan Waktu Penetasan &amp; Perlakuan</h2>
 
           <div class="info-viewport" data-info-slider="jenis">
             <article class="info-slide-item">
@@ -730,11 +703,7 @@
               <div class="photo-fallback" style="display:none;">Foto Anak Ayam Menetas<br>(<code>image_f927a1.jpg</code>)</div>
             </div>
           </div>
-          <div class="slide-controls">
-            <div class="slide-btn-group">
-              <button type="button" class="slide-btn" data-photo-prev="jenis">Prev</button>
-              <button type="button" class="slide-btn" data-photo-next="jenis">Next</button>
-            </div>
+          <div class="photo-dots-bar">
             <div class="slide-dots" data-photo-dots="jenis"></div>
           </div>
           <figcaption class="story-caption">
@@ -746,10 +715,7 @@
       <!-- BLOK 3: FOTO KANAN | SLIDE INFORMASI (SAAT MENETAS & PERAWATAN ANAK AYAM DOC) -->
       <section class="story-row" id="sec-doc" style="--row-accent: var(--accent-olive);">
         <div>
-          <h2 class="story-heading">
-            <span>Saat Menetas &amp; Cara Merawat Anak Ayam (DOC)</span>
-            <span class="slide-counter" data-counter="doc">1 / 4</span>
-          </h2>
+          <h2 class="story-heading">Saat Menetas &amp; Cara Merawat Anak Ayam (DOC)</h2>
 
           <div class="info-viewport" data-info-slider="doc">
             <article class="info-slide-item">
@@ -813,11 +779,7 @@
               <div class="photo-fallback" style="display:none;">Foto Jenis Telur<br>(<code>image_f92ae5.jpg</code>)</div>
             </div>
           </div>
-          <div class="slide-controls">
-            <div class="slide-btn-group">
-              <button type="button" class="slide-btn" data-photo-prev="doc">Prev</button>
-              <button type="button" class="slide-btn" data-photo-next="doc">Next</button>
-            </div>
+          <div class="photo-dots-bar">
             <div class="slide-dots" data-photo-dots="doc"></div>
           </div>
           <figcaption class="story-caption">
@@ -829,10 +791,7 @@
       <!-- BLOK 4: FOTO KIRI | SLIDE INFORMASI (TENTANG ALAT & KOMPONEN SMART BROODER) -->
       <section class="story-row photo-left" id="sec-alat" style="--row-accent: var(--accent-espresso);">
         <div>
-          <h2 class="story-heading">
-            <span>Tentang Alat Smart Brooder &amp; Komponen</span>
-            <span class="slide-counter" data-counter="alat">1 / 4</span>
-          </h2>
+          <h2 class="story-heading">Tentang Alat Smart Brooder &amp; Komponen</h2>
 
           <div class="info-viewport" data-info-slider="alat">
             <article class="info-slide-item">
@@ -896,11 +855,7 @@
               <div class="photo-fallback" style="display:none;">Foto Ragam Telur<br>(<code>image_f92ae5.jpg</code>)</div>
             </div>
           </div>
-          <div class="slide-controls">
-            <div class="slide-btn-group">
-              <button type="button" class="slide-btn" data-photo-prev="alat">Prev</button>
-              <button type="button" class="slide-btn" data-photo-next="alat">Next</button>
-            </div>
+          <div class="photo-dots-bar">
             <div class="slide-dots" data-photo-dots="alat"></div>
           </div>
           <figcaption class="story-caption">
@@ -917,7 +872,7 @@
         window.lucide.createIcons();
       }
 
-      function initAutoSlider({ viewport, dotsEl, counterEl, prevBtn, nextBtn, intervalMs = 3800 }) {
+      function initAutoSlider({ viewport, dotsEl, prevBtn, nextBtn, intervalMs = 3800 }) {
         if (!viewport) return;
         const slides = Array.from(viewport.children);
         const total = slides.length;
@@ -927,9 +882,6 @@
 
         function syncIndicators(idx) {
           current = ((idx % total) + total) % total;
-          if (counterEl) {
-            counterEl.textContent = `${current + 1} / ${total}`;
-          }
           if (dotsEl) {
             Array.from(dotsEl.children).forEach((d, i) => {
               d.classList.toggle('active', i === current);
@@ -995,7 +947,6 @@
         initAutoSlider({
           viewport: document.querySelector(`[data-info-slider="${key}"]`),
           dotsEl: document.querySelector(`[data-info-dots="${key}"]`),
-          counterEl: document.querySelector(`[data-counter="${key}"]`),
           prevBtn: document.querySelector(`[data-info-prev="${key}"]`),
           nextBtn: document.querySelector(`[data-info-next="${key}"]`),
           intervalMs: 3600 + index * 450
@@ -1004,9 +955,8 @@
         initAutoSlider({
           viewport: document.querySelector(`[data-photo-slider="${key}"]`),
           dotsEl: document.querySelector(`[data-photo-dots="${key}"]`),
-          counterEl: null,
-          prevBtn: document.querySelector(`[data-photo-prev="${key}"]`),
-          nextBtn: document.querySelector(`[data-photo-next="${key}"]`),
+          prevBtn: null,
+          nextBtn: null,
           intervalMs: 4200 + index * 500
         });
       });
