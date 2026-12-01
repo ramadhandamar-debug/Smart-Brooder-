@@ -32,8 +32,6 @@
       --accent-brown: #9a5b13;
       --accent-olive: #4d7c0f;
       --accent-caramel: #b45309;
-      --accent-rose: #be123c;
-      --accent-sky: #0284c7;
     }
 
     * {
@@ -64,7 +62,7 @@
       align-items: stretch;
     }
 
-    /* Sidebar coklat karamel penuh dari atas ke bawah */
+    /* Sidebar coklat karamel dipertahankan persis */
     .side-navbar {
       width: 242px;
       flex-shrink: 0;
@@ -171,7 +169,7 @@
       color: rgba(255, 248, 238, 0.88);
     }
 
-    /* Area utama memenuhi tinggi layar */
+    /* Area utama gaya editorial ala portal profil */
     .content-stage {
       flex: 1;
       min-width: 0;
@@ -181,101 +179,106 @@
       flex-direction: column;
     }
 
-    .unified-cocoa-shell {
+    .editorial-shell {
       width: 100%;
       flex: 1;
-      padding: 20px 22px;
+      padding: 22px 24px;
       border-radius: 22px;
       background: linear-gradient(165deg, var(--cocoa-soft) 0%, var(--cocoa-soft-bottom) 100%);
       border: 1px solid var(--cocoa-border);
       box-shadow: 0 12px 30px rgba(74, 44, 17, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .topbar {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 20px;
-      background: var(--card-bg);
+    /* Banner / Masthead ala portal */
+    .portal-hero {
+      background: linear-gradient(125deg, #fffdf9 0%, #f5ead8 100%);
       border: 1px solid var(--border-shell);
-      border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(74, 44, 17, 0.05);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 6px 18px rgba(74, 44, 17, 0.06);
     }
 
-    .topbar-spacer {
-      display: block;
+    .portal-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-brown);
+      background: rgba(140, 88, 40, 0.12);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
-    h1.main-title {
+    h1.portal-title {
       margin: 0;
-      text-align: center;
-      font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+      font-size: clamp(1.25rem, 2.1vw, 1.72rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--egg-brown-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
     }
 
-    .topbar .badge-pill {
-      justify-self: end;
+    .portal-subtitle {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 68ch;
+      line-height: 1.55;
     }
 
     .badge-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 14px;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(140, 88, 40, 0.12);
-      border: 1px solid rgba(140, 88, 40, 0.28);
+      background: var(--card-bg);
+      border: 1px solid var(--border-shell);
       color: var(--egg-brown-dark);
       font-size: 0.8rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
-    .info-grid {
-      flex: 1;
+    /* Kolom editorial dua sisi ala profil */
+    .editorial-columns {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
       align-items: stretch;
     }
 
-    .card {
-      position: relative;
-      overflow: hidden;
+    .editorial-panel {
       background: var(--card-bg);
       border: 1px solid var(--border-shell);
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: 0 4px 12px rgba(74, 44, 17, 0.05);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px rgba(74, 44, 17, 0.05);
       display: flex;
       flex-direction: column;
       gap: 14px;
+      border-top: 4px solid var(--panel-accent, var(--egg-brown));
     }
 
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 4px;
-      background: var(--card-accent, var(--egg-brown));
+    .panel-header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(140, 88, 40, 0.16);
     }
 
-    .card-full {
-      grid-column: 1 / -1;
-    }
-
-    .section-title {
+    .panel-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--egg-brown-dark);
       display: inline-flex;
@@ -283,84 +286,103 @@
       gap: 8px;
     }
 
-    .section-title i {
+    .panel-title i {
       width: 18px;
       height: 18px;
       flex-shrink: 0;
     }
 
-    .lead-text {
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.6;
+    .panel-lead {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
       color: var(--text-muted);
     }
 
-    .fact-list {
+    .editorial-list {
       margin: 0;
       padding: 0;
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .fact-item {
-      background: var(--card-soft);
-      border: 1px solid rgba(140, 88, 40, 0.18);
+    .editorial-item {
+      padding: 12px 14px;
       border-radius: 12px;
-      padding: 11px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      background: var(--card-soft);
+      border-left: 3px solid var(--panel-accent, var(--egg-brown));
     }
 
-    .fact-head {
-      font-size: 0.88rem;
+    .editorial-item-title {
+      display: block;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--egg-brown-dark);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      margin-bottom: 4px;
     }
 
-    .fact-desc {
+    .editorial-item-body {
       font-size: 0.84rem;
-      line-height: 1.5;
+      line-height: 1.52;
       color: var(--text-primary);
     }
 
     .mono-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 700;
-      background: rgba(140, 88, 40, 0.12);
+      background: rgba(140, 88, 40, 0.14);
       color: var(--egg-brown-dark);
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 6px;
+    }
+
+    /* Strip ringkasan komponen ala showcase bawah */
+    .showcase-strip {
+      background: var(--card-bg);
+      border: 1px solid var(--border-shell);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 14px rgba(74, 44, 17, 0.05);
+      border-top: 4px solid var(--accent-caramel);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .showcase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(140, 88, 40, 0.16);
     }
 
     .specs-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
-    .spec-box {
+    .spec-tile {
       background: var(--card-soft);
-      border: 1px solid rgba(140, 88, 40, 0.2);
+      border: 1px solid rgba(140, 88, 40, 0.22);
       border-radius: 14px;
-      padding: 14px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .spec-label {
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.73rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
     }
 
@@ -372,8 +394,8 @@
     }
 
     .spec-note {
-      font-size: 0.8rem;
-      line-height: 1.45;
+      font-size: 0.81rem;
+      line-height: 1.48;
       color: var(--text-primary);
     }
 
@@ -384,17 +406,7 @@
     }
 
     @media (max-width: 1020px) {
-      .topbar {
-        grid-template-columns: 1fr;
-        justify-items: center;
-      }
-      .topbar-spacer {
-        display: none;
-      }
-      .topbar .badge-pill {
-        justify-self: center;
-      }
-      .info-grid {
+      .editorial-columns {
         grid-template-columns: 1fr;
       }
     }
@@ -434,7 +446,7 @@
     }
 
     @media (max-width: 640px) {
-      .unified-cocoa-shell {
+      .editorial-shell {
         padding: 14px;
         border-radius: 18px;
       }
@@ -480,108 +492,122 @@
     </aside>
 
     <div class="content-stage">
-      <div class="unified-cocoa-shell">
-        <header class="topbar">
-          <span class="topbar-spacer" aria-hidden="true"></span>
-          <h1 class="main-title">
-            <i data-lucide="book-open" style="color: #9a5b13;"></i>
-            Informasi Telur, Fakta &amp; Tentang Alat
-          </h1>
+      <div class="editorial-shell">
+        <header class="portal-hero">
+          <div>
+            <span class="portal-kicker">
+              <i data-lucide="compass" style="width: 13px; height: 13px;"></i>
+              Profil Sistem &amp; Panduan Inkubasi
+            </span>
+            <h1 class="portal-title">Informasi Telur, Fakta &amp; Tentang Alat</h1>
+            <p class="portal-subtitle">
+              Ringkasan parameter penetasan telur unggas, arsitektur kontrol otomatis Smart Brooder, serta peran komponen utama dari hulu ke hilir.
+            </p>
+          </div>
           <div class="badge-pill">
             <i data-lucide="sparkles" style="width: 14px; height: 14px; color: #d97706;"></i>
             <span>Panduan &amp; Spesifikasi</span>
           </div>
         </header>
 
-        <main class="info-grid">
+        <main class="editorial-columns">
           <!-- Bagian Informasi & Fakta Telur -->
-          <section class="card" style="--card-accent: var(--accent-amber);">
-            <h2 class="section-title">
-              <i data-lucide="egg" style="color: #d97706;"></i>
-              Informasi &amp; Fakta Penetasan Telur
-            </h2>
-            <p class="lead-text">
-              Kestabilan suhu dan kelembaban udara sangat menentukan perkembangan embrio sejak hari pertama hingga waktu menetas.
-            </p>
-            <ul class="fact-list">
-              <li class="fact-item">
-                <span class="fact-head">Suhu Acuan Umum (~37.5 °C)</span>
-                <span class="fact-desc">Kisaran suhu sekitar 37.5 °C sering dijadikan acuan dasar inkubasi telur unggas; fluktuasi besar atau <em>overshoot</em> berlebih berisiko mengganggu perkembangan embrio.</span>
+          <section class="editorial-panel" style="--panel-accent: var(--accent-amber);">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <i data-lucide="egg" style="color: #d97706;"></i>
+                Informasi &amp; Fakta Penetasan Telur
+              </h2>
+              <p class="panel-lead">
+                Kestabilan suhu dan kelembaban udara sangat menentukan perkembangan embrio sejak hari pertama hingga waktu menetas.
+              </p>
+            </div>
+
+            <ul class="editorial-list">
+              <li class="editorial-item">
+                <span class="editorial-item-title">Suhu Acuan Umum (~37.5 °C)</span>
+                <span class="editorial-item-body">Kisaran suhu sekitar 37.5 °C sering dijadikan acuan dasar inkubasi telur unggas; fluktuasi besar atau <em>overshoot</em> berlebih berisiko mengganggu perkembangan embrio.</span>
               </li>
-              <li class="fact-item">
-                <span class="fact-head">Masa Inkubasi &amp; Estimasi Hari</span>
-                <span class="fact-desc">Telur ayam umumnya memerlukan waktu sekitar 21 hari (bisa disesuaikan di menu pengaturan tanggal masuk telur pada dashboard).</span>
+              <li class="editorial-item">
+                <span class="editorial-item-title">Masa Inkubasi &amp; Estimasi Hari</span>
+                <span class="editorial-item-body">Telur ayam umumnya memerlukan waktu sekitar 21 hari (bisa disesuaikan di menu pengaturan tanggal masuk telur pada dashboard).</span>
               </li>
-              <li class="fact-item">
-                <span class="fact-head">Kelembaban Udara &amp; Sirkulasi</span>
-                <span class="fact-desc">Kelembaban membantu menjaga keseimbangan penguapan cairan telur dan mencegah cangkang mengering terlalu cepat saat fase penetasan.</span>
+              <li class="editorial-item">
+                <span class="editorial-item-title">Kelembaban Udara &amp; Sirkulasi</span>
+                <span class="editorial-item-body">Kelembaban membantu menjaga keseimbangan penguapan cairan telur dan mencegah cangkang mengering terlalu cepat saat fase penetasan.</span>
               </li>
-              <li class="fact-item">
-                <span class="fact-head">Pembalikan Telur &amp; Fase Menetas</span>
-                <span class="fact-desc">Pada fase inkubasi awal hingga menjelang hari-hari akhir, pembalikan berkala membantu mencegah embrio menempel pada membran cangkang, lalu dihentikan menjelang menetas.</span>
+              <li class="editorial-item">
+                <span class="editorial-item-title">Pembalikan Telur &amp; Fase Menetas</span>
+                <span class="editorial-item-body">Pada fase inkubasi awal hingga menjelang hari-hari akhir, pembalikan berkala membantu mencegah embrio menempel pada membran cangkang, lalu dihentikan menjelang menetas.</span>
               </li>
             </ul>
           </section>
 
           <!-- Bagian Tentang Alat & Kontrol -->
-          <section class="card" style="--card-accent: var(--accent-olive);">
-            <h2 class="section-title">
-              <i data-lucide="cpu" style="color: #4d7c0f;"></i>
-              Tentang Alat Smart Brooder
-            </h2>
-            <p class="lead-text">
-              Sistem menggantikan pengaturan pemanas manual dengan kendali otomatis berbasis mikrokontroler dan pencatatan data terpusat.
-            </p>
-            <ul class="fact-list">
-              <li class="fact-item">
-                <span class="fact-head">Kontrol PID Time-Proportioned untuk SSR-DA</span>
-                <span class="fact-desc">Output PID (<span class="mono-tag">0–255</span>) diterjemahkan ke jendela siklus waktu (sekitar 2–5 detik) agar cocok untuk <span class="mono-tag">SSR-DA</span> pada beban AC 220V.</span>
+          <section class="editorial-panel" style="--panel-accent: var(--accent-olive);">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <i data-lucide="cpu" style="color: #4d7c0f;"></i>
+                Tentang Alat Smart Brooder
+              </h2>
+              <p class="panel-lead">
+                Sistem menggantikan pengaturan pemanas manual dengan kendali otomatis berbasis mikrokontroler dan pencatatan data terpusat.
+              </p>
+            </div>
+
+            <ul class="editorial-list">
+              <li class="editorial-item">
+                <span class="editorial-item-title">Kontrol PID Time-Proportioned untuk SSR-DA</span>
+                <span class="editorial-item-body">Output PID (<span class="mono-tag">0–255</span>) diterjemahkan ke jendela siklus waktu (sekitar 2–5 detik) agar cocok untuk <span class="mono-tag">SSR-DA</span> pada beban AC 220V.</span>
               </li>
-              <li class="fact-item">
-                <span class="fact-head">Jalur Daya Aman (SMPS + Buck Converter)</span>
-                <span class="fact-desc">SMPS 12V 3A menyuplai daya DC dan diturunkan melalui <em>buck converter</em> ke 5V untuk ESP32 serta sensor agar tegangan tetap stabil.</span>
+              <li class="editorial-item">
+                <span class="editorial-item-title">Jalur Daya Aman (SMPS + Buck Converter)</span>
+                <span class="editorial-item-body">SMPS 12V 3A menyuplai daya DC dan diturunkan melalui <em>buck converter</em> ke 5V untuk ESP32 serta sensor agar tegangan tetap stabil.</span>
               </li>
-              <li class="fact-item">
-                <span class="fact-head">Single Source of Truth via Supabase</span>
-                <span class="fact-desc">Log pembacaan disimpan pada <span class="mono-tag">sensor_logs</span> dan jadwal penetasan pada <span class="mono-tag">incubator_settings</span> sehingga web dan perangkat tetap sinkron.</span>
+              <li class="editorial-item">
+                <span class="editorial-item-title">Single Source of Truth via Supabase</span>
+                <span class="editorial-item-body">Log pembacaan disimpan pada <span class="mono-tag">sensor_logs</span> dan jadwal penetasan pada <span class="mono-tag">incubator_settings</span> sehingga web dan perangkat tetap sinkron.</span>
               </li>
-              <li class="fact-item">
-                <span class="fact-head">Antarmuka Multi-Halaman</span>
-                <span class="fact-desc">Terdiri dari <span class="mono-tag">index.html</span> (dashboard &amp; grafik), <span class="mono-tag">data.html</span> (tabel riwayat), dan <span class="mono-tag">about.html</span> (informasi telur &amp; alat).</span>
+              <li class="editorial-item">
+                <span class="editorial-item-title">Antarmuka Multi-Halaman</span>
+                <span class="editorial-item-body">Terdiri dari <span class="mono-tag">index.html</span> (dashboard &amp; grafik), <span class="mono-tag">data.html</span> (tabel riwayat), dan <span class="mono-tag">about.html</span> (informasi telur &amp; alat).</span>
               </li>
             </ul>
           </section>
+        </main>
 
-          <!-- Ringkasan Komponen Utama -->
-          <section class="card card-full" style="--card-accent: var(--accent-caramel);">
-            <h2 class="section-title">
+        <!-- Ringkasan Komponen Utama -->
+        <section class="showcase-strip">
+          <div class="showcase-head">
+            <h2 class="panel-title">
               <i data-lucide="layers" style="color: #b45309;"></i>
               Ringkasan Komponen &amp; Peran Sistem
             </h2>
-            <div class="specs-grid">
-              <div class="spec-box">
-                <span class="spec-label">Mikrokontroler</span>
-                <span class="spec-value">ESP32</span>
-                <span class="spec-note">Membaca sensor suhu &amp; kelembaban, menghitung PID, serta mengirim log ke cloud.</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">Sakelar Pemanas AC</span>
-                <span class="spec-value">SSR-DA (DC-AC)</span>
-                <span class="spec-note">Dikendalikan sinyal DC dari ESP32 untuk mengatur pemanas AC secara senyap dan aman.</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">Catu Daya</span>
-                <span class="spec-value">SMPS 12V 3A + Buck</span>
-                <span class="spec-note">Menyediakan daya DC stabil dan menurunkan 12V ke 5V untuk modul kontrol &amp; sensor.</span>
-              </div>
-              <div class="spec-box">
-                <span class="spec-label">Cloud Database</span>
-                <span class="spec-value">Supabase</span>
-                <span class="spec-note">Menyimpan riwayat <span class="mono-tag">sensor_logs</span> dan pengaturan <span class="mono-tag">incubator_settings</span>.</span>
-              </div>
+          </div>
+
+          <div class="specs-grid">
+            <div class="spec-tile">
+              <span class="spec-label">Mikrokontroler</span>
+              <span class="spec-value">ESP32</span>
+              <span class="spec-note">Membaca sensor suhu &amp; kelembaban, menghitung PID, serta mengirim log ke cloud.</span>
             </div>
-          </section>
-        </main>
+            <div class="spec-tile">
+              <span class="spec-label">Sakelar Pemanas AC</span>
+              <span class="spec-value">SSR-DA (DC-AC)</span>
+              <span class="spec-note">Dikendalikan sinyal DC dari ESP32 untuk mengatur pemanas AC secara senyap dan aman.</span>
+            </div>
+            <div class="spec-tile">
+              <span class="spec-label">Catu Daya</span>
+              <span class="spec-value">SMPS 12V 3A + Buck</span>
+              <span class="spec-note">Menyediakan daya DC stabil dan menurunkan 12V ke 5V untuk modul kontrol &amp; sensor.</span>
+            </div>
+            <div class="spec-tile">
+              <span class="spec-label">Cloud Database</span>
+              <span class="spec-value">Supabase</span>
+              <span class="spec-note">Menyimpan riwayat <span class="mono-tag">sensor_logs</span> dan pengaturan <span class="mono-tag">incubator_settings</span>.</span>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
