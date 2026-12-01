@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Info Telur &amp; Alat — dan Tentang Kami</title>
+  <title>Info Telur &amp; Alat — Smart Brooder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
@@ -25,9 +25,9 @@
       --egg-brown-dark: #4a2c11;
       --card-bg: #fffdf9;
       --card-soft: #f5ead8;
-      --border-shell: rgba(140, 88, 40, 0.22);
+      --border-shell: rgba(140, 88, 40, 0.24);
       --text-primary: #2d1b0c;
-      --text-muted: #6e5034;
+      --text-muted: #65472c;
       --accent-amber: #c26d1f;
       --accent-terracotta: #a44a2a;
       --accent-olive: #5b7a29;
@@ -47,7 +47,8 @@
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 17px;
       background: var(--page-bright);
       color: var(--text-primary);
     }
@@ -56,17 +57,17 @@
       width: 100%;
       min-height: 100vh;
       display: flex;
-      align-items: stretch;
+      align-items: flex-start;
     }
 
-    /* Sidebar coklat karamel tetap dipertahankan */
+    /* Sidebar tetap diam walau konten di-scroll / di-slide */
     .side-navbar {
-      width: 242px;
+      width: 248px;
       flex-shrink: 0;
-      min-height: 100vh;
+      height: 100vh;
       position: sticky;
       top: 0;
-      align-self: stretch;
+      overflow-y: auto;
       background: linear-gradient(180deg, var(--caramel-top) 0%, var(--caramel-bottom) 100%);
       color: #fff8ee;
       border-right: 1px solid rgba(74, 38, 8, 0.35);
@@ -76,6 +77,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
+      z-index: 20;
     }
 
     .nav-top {
@@ -91,14 +93,14 @@
       padding: 4px 8px 16px;
       text-decoration: none;
       font-weight: 800;
-      font-size: 1.02rem;
+      font-size: 1.08rem;
       color: #fff8ee;
       border-bottom: 1px dashed var(--caramel-border);
     }
 
     .nav-brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       background: rgba(255, 248, 238, 0.16);
       border: 1px solid var(--caramel-border);
@@ -110,9 +112,9 @@
 
     .nav-brand-sub {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: rgba(255, 244, 226, 0.82);
+      color: rgba(255, 244, 226, 0.85);
       margin-top: 2px;
     }
 
@@ -124,11 +126,11 @@
 
     .nav-link {
       text-decoration: none;
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      color: rgba(255, 248, 238, 0.88);
+      color: rgba(255, 248, 238, 0.9);
       background: transparent;
       border: 1px solid transparent;
       display: flex;
@@ -151,362 +153,329 @@
     }
 
     .nav-link i {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       flex-shrink: 0;
     }
 
     .nav-footer-note {
-      padding: 11px 12px;
+      padding: 12px 13px;
       border-radius: 12px;
       background: rgba(45, 22, 4, 0.24);
       border: 1px solid var(--caramel-border);
-      font-size: 0.74rem;
-      line-height: 1.45;
-      color: rgba(255, 248, 238, 0.88);
-    }
-
-    /* Konten utama bergaya portal IPB dengan palet coklat-krem */
-    .portal-main {
-      flex: 1;
-      min-width: 0;
-      background: #fffdf9;
-      padding: 24px 36px 56px;
-    }
-
-    .portal-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-    }
-
-    /* Baris atas judul singkat + navigasi seksi */
-    .top-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-shell);
-      margin-bottom: 24px;
-    }
-
-    .top-strip h1 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--egg-brown-dark);
-      letter-spacing: -0.02em;
-    }
-
-    .top-strip p {
-      margin: 4px 0 0;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .quick-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .quick-nav a {
-      color: var(--egg-brown-dark);
-      text-decoration: none;
-      padding-bottom: 3px;
-      border-bottom: 2px solid transparent;
-    }
-
-    .quick-nav a:hover {
-      color: var(--accent-amber);
-      border-bottom-color: var(--accent-amber);
-    }
-
-    /* 1. BARIS 4 KARTU FOTO + TEKS OVERLAY BAWAH (ala 4 kartu atas IPB) */
-    .showcase-4col {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .visual-tile {
-      position: relative;
-      height: 290px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: linear-gradient(155deg, var(--cocoa-soft) 0%, var(--card-soft) 100%);
-      border: 1px solid var(--border-shell);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-
-    .visual-tile img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    .visual-tile::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(45, 27, 12, 0.08) 32%, rgba(45, 27, 12, 0.86) 100%);
-      z-index: 2;
-    }
-
-    .visual-tile-content {
-      position: relative;
-      z-index: 3;
-      padding: 16px;
-      color: #fff8ee;
-    }
-
-    .visual-kicker {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--tile-badge, var(--accent-amber));
-      color: #fffdf9;
-      margin-bottom: 6px;
-    }
-
-    .visual-title {
-      margin: 0 0 4px;
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-
-    .visual-desc {
-      margin: 0;
-      font-size: 0.78rem;
-      line-height: 1.42;
+      font-size: 0.8rem;
+      line-height: 1.5;
       color: rgba(255, 248, 238, 0.9);
     }
 
-    .carousel-dots {
+    /* Area konten lebar dengan space kiri-kanan minim */
+    .editorial-main {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 26px 56px;
+      background: linear-gradient(180deg, #fffdf9 0%, var(--page-soft) 100%);
+    }
+
+    .editorial-wrap {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .ipb-header {
       display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 16px 0 34px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--cocoa-border);
+      margin-bottom: 20px;
     }
 
-    .carousel-dots span {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #d8c3a8;
+    .ipb-kicker {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 6px;
     }
 
-    .carousel-dots span.active {
-      background: var(--egg-brown-dark);
-      transform: scale(1.2);
+    .ipb-title {
+      margin: 0;
+      font-size: clamp(1.75rem, 2.7vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--egg-brown-dark);
+      line-height: 1.18;
     }
 
-    /* 2. BAGIAN BAWAH 3 KOLOM (ala Agenda | Pengumuman | GPR di IPB) */
-    .tri-columns {
+    .ipb-subtitle {
+      margin: 8px 0 0;
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+      max-width: 82ch;
+    }
+
+    .ipb-quickbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .ipb-chip {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--egg-brown-dark);
+      background: var(--card-soft);
+      border: 1px solid var(--border-shell);
+      padding: 8px 16px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .ipb-chip:hover {
+      background: var(--caramel-top);
+      color: #fff8ee;
+      border-color: var(--caramel-top);
+    }
+
+    /* Baris konten selang-seling foto kanan & kiri */
+    .story-row {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 32px;
-      align-items: start;
-      padding-top: 8px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+      gap: 28px;
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--cocoa-border);
     }
 
-    .col-heading {
-      margin: 0 0 18px;
-      font-size: 1.38rem;
+    .story-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Foto di kiri (untuk blok genap: ke-2 & ke-4) */
+    .story-row.photo-left .story-media {
+      order: -1;
+    }
+
+    .story-heading {
+      margin: 0 0 14px;
+      font-size: clamp(1.35rem, 2vw, 1.72rem);
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--row-accent, var(--egg-brown-dark));
       padding-bottom: 8px;
-      border-bottom: 2px solid var(--col-color, var(--egg-brown-dark));
-      color: var(--col-color, var(--egg-brown-dark));
-    }
-
-    /* Kolom 1: gaya blok waktu/hari di kiri + rincian perlakuan di kanan */
-    .day-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(140, 88, 40, 0.14);
-    }
-
-    .day-row:last-child {
-      border-bottom: none;
-    }
-
-    .day-badge {
-      width: 68px;
-      flex-shrink: 0;
-      border-radius: 6px;
-      overflow: hidden;
-      text-align: center;
-      border: 1px solid rgba(164, 74, 42, 0.25);
-    }
-
-    .day-badge-num {
-      background: var(--accent-terracotta);
-      color: #fffdf9;
-      font-weight: 800;
-      font-size: 0.84rem;
-      padding: 6px 4px;
-      line-height: 1.15;
-    }
-
-    .day-badge-unit {
-      background: var(--card-soft);
-      color: var(--egg-brown-dark);
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 4px;
-    }
-
-    .day-detail-title {
-      font-size: 0.94rem;
-      font-weight: 800;
-      color: var(--egg-brown-dark);
-      margin: 0 0 4px;
-    }
-
-    .day-detail-text {
-      font-size: 0.82rem;
-      line-height: 1.52;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    /* Kolom 2: gaya daftar bersih dengan meta di atas judul */
-    .doc-entry {
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(140, 88, 40, 0.14);
-    }
-
-    .doc-entry:last-child {
-      border-bottom: none;
-    }
-
-    .doc-meta {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent-olive);
-      margin-bottom: 4px;
+      border-bottom: 2px solid var(--row-accent, var(--egg-brown-dark));
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .doc-title {
-      font-size: 0.96rem;
+    .slide-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--egg-brown-dark);
+      background: var(--card-soft);
+      border: 1px solid var(--border-shell);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Area slide informasi di samping foto */
+    .slide-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .slide-track {
+      display: flex;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .info-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-shell);
+      border-left: 5px solid var(--row-accent, var(--egg-brown));
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .slide-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--row-accent);
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      margin: 0 0 8px;
+      font-size: 1.24rem;
       font-weight: 800;
       color: var(--egg-brown-dark);
-      margin: 0 0 5px;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
-    .doc-text {
-      font-size: 0.83rem;
-      line-height: 1.55;
+    .slide-body {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--text-primary);
+    }
+
+    .slide-subnote {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(140, 88, 40, 0.24);
+      font-size: 0.94rem;
+      line-height: 1.58;
       color: var(--text-muted);
+    }
+
+    .slide-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .slide-btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .slide-btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--egg-brown-dark);
+      background: var(--card-bg);
+      border: 1px solid var(--border-shell);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .slide-btn:hover {
+      background: var(--caramel-top);
+      color: #fff8ee;
+      border-color: var(--caramel-top);
+    }
+
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .slide-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: #d8c2a6;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .slide-dot.active {
+      background: var(--row-accent, var(--egg-brown-dark));
+      transform: scale(1.25);
+    }
+
+    /* Blok Foto */
+    .story-media {
       margin: 0;
     }
 
-    /* Kolom 3: gaya baris horizontal dengan thumbnail kecil di kiri */
-    .sys-entry {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 13px 0;
-      border-bottom: 1px solid rgba(140, 88, 40, 0.14);
-    }
-
-    .sys-entry:last-child {
-      border-bottom: none;
-    }
-
-    .sys-thumb {
-      width: 78px;
-      height: 54px;
-      flex-shrink: 0;
-      border-radius: 6px;
+    .media-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
       background: var(--card-soft);
       border: 1px solid var(--border-shell);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--accent-espresso);
+    }
+
+    .media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-placeholder {
+      padding: 18px;
       text-align: center;
-      padding: 4px;
-    }
-
-    .sys-top-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent-espresso);
-      margin-bottom: 3px;
-    }
-
-    .sys-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--egg-brown-dark);
-      margin: 0 0 3px;
-      line-height: 1.35;
-    }
-
-    .sys-desc {
-      font-size: 0.79rem;
-      line-height: 1.48;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin: 0;
+      line-height: 1.5;
+    }
+
+    .story-caption {
+      margin: 10px 0 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
     }
 
     .mono-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
+      font-size: 0.86rem;
       font-weight: 700;
       background: var(--card-soft);
+      border: 1px solid var(--border-shell);
       color: var(--egg-brown-dark);
-      padding: 1px 5px;
-      border-radius: 4px;
+      padding: 1px 7px;
+      border-radius: 6px;
     }
 
-    @media (max-width: 1120px) {
-      .showcase-4col {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .tri-columns {
+    @media (max-width: 1020px) {
+      .story-row,
+      .story-row.photo-left {
         grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .story-row.photo-left .story-media {
+        order: 0;
+      }
+      .media-box {
+        aspect-ratio: 16 / 9;
+        max-height: 340px;
       }
     }
 
     @media (max-width: 860px) {
       .app-frame {
         flex-direction: column;
-        min-height: 100vh;
       }
       .side-navbar {
         width: 100%;
-        min-height: auto;
+        height: auto;
         position: static;
+        overflow-y: visible;
         border-right: none;
         border-bottom: 1px solid rgba(74, 38, 8, 0.35);
         padding: 12px 14px;
@@ -526,14 +495,8 @@
       .nav-footer-note {
         display: none;
       }
-      .portal-main {
-        padding: 20px 16px 40px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .showcase-4col {
-        grid-template-columns: 1fr;
+      .editorial-main {
+        padding: 18px 14px 40px;
       }
     }
   </style>
@@ -573,202 +536,312 @@
       </div>
     </aside>
 
-    <main class="portal-main">
-      <div class="portal-inner">
-        <header class="top-strip">
+    <main class="editorial-main">
+      <div class="editorial-wrap">
+        <header class="ipb-header">
           <div>
-            <h1>Informasi Telur, Fakta &amp; Tentang Alat</h1>
-            <p>Kestabilan suhu dan kelembaban udara menentukan perkembangan embrio sejak hari pertama hingga menetas serta arsitektur kontrol Smart Brooder.</p>
+            <div class="ipb-kicker">Smart Brooder · Panduan &amp; Spesifikasi</div>
+            <h1 class="ipb-title">Informasi Telur, Fakta &amp; Tentang Alat</h1>
+            <p class="ipb-subtitle">
+              Kestabilan suhu dan kelembaban udara menentukan perkembangan embrio sejak hari pertama hingga menetas serta arsitektur kontrol otomatis Smart Brooder.
+            </p>
           </div>
-          <nav class="quick-nav">
-            <a href="#fakta-telur">Fakta Telur</a>
-            <a href="#jenis-tetas">Waktu &amp; Perlakuan</a>
-            <a href="#perawatan-doc">Anak Ayam (DOC)</a>
-            <a href="#tentang-alat">Tentang Alat</a>
-          </nav>
         </header>
 
-        <!-- Baris 4 Kartu Foto ala IPB -->
-        <section id="fakta-telur" aria-label="Sorotan Fakta & Foto Telur">
-          <div class="showcase-4col">
-            <article class="visual-tile" style="--tile-badge: var(--accent-amber);">
-              <!-- Ganti src dengan lokasi file fotomu jika berbeda -->
-              <img src="image_f92aac.png" alt="Susunan telur pada jalur rak" onerror="this.style.display='none'" />
-              <div class="visual-tile-content">
-                <span class="visual-kicker">Suhu Acuan</span>
-                <h2 class="visual-title">~37.5 °C &amp; Inkubasi</h2>
-                <p class="visual-desc">Acuan suhu dasar inkubasi telur unggas; fluktuasi atau overshoot berlebih berisiko mengganggu embrio.</p>
-              </div>
-            </article>
+        <nav class="ipb-quickbar" aria-label="Navigasi Bagian">
+          <a href="#sec-fakta" class="ipb-chip">1. Suhu &amp; Fakta Telur (Foto Kanan)</a>
+          <a href="#sec-jenis" class="ipb-chip">2. Jenis, Waktu &amp; Perlakuan (Foto Kiri)</a>
+          <a href="#sec-doc" class="ipb-chip">3. Menetas &amp; Anak Ayam DOC (Foto Kanan)</a>
+          <a href="#sec-alat" class="ipb-chip">4. Tentang Alat &amp; Komponen (Foto Kiri)</a>
+        </nav>
 
-            <article class="visual-tile" style="--tile-badge: var(--accent-terracotta);">
-              <img src="image_f92ae5.jpg" alt="Perbandingan berbagai ukuran dan jenis telur" onerror="this.style.display='none'" />
-              <div class="visual-tile-content">
-                <span class="visual-kicker">Kelembaban</span>
-                <h2 class="visual-title">Uap Air &amp; Sirkulasi</h2>
-                <p class="visual-desc">Menjaga keseimbangan penguapan cairan telur agar cangkang tidak mengering terlalu cepat saat menetas.</p>
-              </div>
-            </article>
+        <!-- BLOK 1: FOTO DI KANAN | SLIDE INFORMASI (MULAI DARI SUHU) -->
+        <section class="story-row" id="sec-fakta" style="--row-accent: var(--accent-amber);">
+          <div>
+            <h2 class="story-heading">
+              <span>Informasi &amp; Fakta Penetasan Telur</span>
+              <span class="slide-counter" id="counter-1">1 / 4</span>
+            </h2>
 
-            <article class="visual-tile" style="--tile-badge: var(--accent-olive);">
-              <img src="image_f927a1.jpg" alt="Anak ayam baru menetas keluar dari cangkang" onerror="this.style.display='none'" />
-              <div class="visual-tile-content">
-                <span class="visual-kicker">Pembalikan</span>
-                <h2 class="visual-title">Fase Awal ke Menetas</h2>
-                <p class="visual-desc">Pembalikan berkala membantu mencegah embrio menempel di membran, lalu dihentikan menjelang menetas.</p>
-              </div>
-            </article>
+            <div class="slide-viewport">
+              <div class="slide-track" id="track-1">
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 1 · Suhu Acuan</span>
+                  <h3 class="slide-title">Suhu Acuan Umum (~37.5 °C)</h3>
+                  <p class="slide-body">
+                    Kisaran suhu sekitar 37.5 °C sering dijadikan acuan dasar inkubasi telur unggas. Fluktuasi besar atau <em>overshoot</em> berlebih berisiko mengganggu perkembangan embrio.
+                  </p>
+                  <p class="slide-subnote">Geser ke kanan untuk melihat masa inkubasi, kelembaban/sirkulasi, dan pembalikan telur.</p>
+                </article>
 
-            <article class="visual-tile" style="--tile-badge: var(--accent-espresso);">
-              <img src="image_f92aac.png" alt="Jadwal penetasan telur unggas" onerror="this.style.display='none'" />
-              <div class="visual-tile-content">
-                <span class="visual-kicker">Estimasi Hari</span>
-                <h2 class="visual-title">Durasi Inkubasi</h2>
-                <p class="visual-desc">Telur ayam umumnya ±21 hari dan dapat disesuaikan melalui pengaturan tanggal masuk telur di dashboard.</p>
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 2 · Masa Inkubasi</span>
+                  <h3 class="slide-title">Masa Inkubasi &amp; Estimasi Hari</h3>
+                  <p class="slide-body">
+                    Telur ayam umumnya memerlukan waktu sekitar 21 hari untuk menetas, dan estimasi harinya bisa disesuaikan di menu pengaturan tanggal masuk telur pada dashboard.
+                  </p>
+                  <p class="slide-subnote">Tanggal mulai (<span class="mono-tag">day_one</span>) dan durasi (<span class="mono-tag">hatch_days</span>) tersinkron dengan pengaturan inkubator.</p>
+                </article>
+
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 3 · Kelembaban &amp; Udara</span>
+                  <h3 class="slide-title">Kelembaban Udara &amp; Sirkulasi</h3>
+                  <p class="slide-body">
+                    Kelembaban membantu menjaga keseimbangan penguapan cairan di dalam telur serta mencegah membran dan cangkang mengering terlalu cepat saat fase penetasan.
+                  </p>
+                  <p class="slide-subnote">Sirkulasi udara yang merata membantu menjaga suhu dan kelembaban tidak menumpuk di satu titik.</p>
+                </article>
+
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 4 · Pembalikan Telur</span>
+                  <h3 class="slide-title">Pembalikan Telur &amp; Fase Menetas</h3>
+                  <p class="slide-body">
+                    Pada fase inkubasi awal hingga menjelang hari-hari akhir, pembalikan berkala membantu mencegah embrio menempel pada membran cangkang, lalu dihentikan menjelang menetas.
+                  </p>
+                  <p class="slide-subnote">Saat memasuki hari-hari akhir, biarkan posisi telur tenang agar anak unggas dapat memposisikan diri keluar.</p>
+                </article>
               </div>
-            </article>
+            </div>
+
+            <div class="slide-controls">
+              <div class="slide-btn-group">
+                <button type="button" class="slide-btn" onclick="moveSlide(1, -1)">
+                  <i data-lucide="chevron-left" style="width:16px;height:16px;"></i> Prev
+                </button>
+                <button type="button" class="slide-btn" onclick="moveSlide(1, 1)">
+                  Next <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+                </button>
+              </div>
+              <div class="slide-dots" id="dots-1"></div>
+            </div>
           </div>
 
-          <div class="carousel-dots" aria-hidden="true">
-            <span class="active"></span>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+          <figure class="story-media">
+            <div class="media-box">
+              <!-- Ganti src dengan path foto susunan telur yang sudah di-upload -->
+              <img src="image_f92aac.png" alt="Susunan telur pada jalur rak inkubasi" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="media-placeholder" style="display:none;">Foto Susunan Telur<br>(<code>image_f92aac.png</code>)</div>
+            </div>
+            <figcaption class="story-caption">
+              Penataan telur di jalur rak memudahkan pengecekan kondisi telur dan menjaga jarak sirkulasi udara.
+            </figcaption>
+          </figure>
         </section>
 
-        <!-- 3 Kolom Bawah ala IPB -->
-        <section class="tri-columns">
-          <!-- Kolom 1: Perbedaan Waktu Penetasan & Perlakuan Tiap Jenis Telur -->
-          <div id="jenis-tetas" style="--col-color: var(--accent-terracotta);">
-            <h2 class="col-heading">Jenis Telur &amp; Perlakuan</h2>
+        <!-- BLOK 2: FOTO DI KIRI | SLIDE JENIS TELUR, WAKTU PENETASAN & PERLAKUANNYA -->
+        <section class="story-row photo-left" id="sec-jenis" style="--row-accent: var(--accent-terracotta);">
+          <div>
+            <h2 class="story-heading">
+              <span>Perbedaan Waktu Penetasan &amp; Perlakuan</span>
+              <span class="slide-counter" id="counter-2">1 / 4</span>
+            </h2>
 
-            <div class="day-row">
-              <div class="day-badge">
-                <div class="day-badge-num">16–18</div>
-                <div class="day-badge-unit">Hari</div>
-              </div>
-              <div>
-                <h3 class="day-detail-title">Telur Puyuh</h3>
-                <p class="day-detail-text">Waktu penetasan lebih singkat dengan ukuran kecil; atur sekat/baki agar stabil dan jaga suhu serta kelembaban agar tidak cepat kering.</p>
-              </div>
-            </div>
+            <div class="slide-viewport">
+              <div class="slide-track" id="track-2">
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 1 · Telur Puyuh (±16–18 Hari)</span>
+                  <h3 class="slide-title">Telur Puyuh — Waktu Lebih Singkat &amp; Ukuran Kecil</h3>
+                  <p class="slide-body">
+                    Waktu penetasannya lebih singkat (±16–18 hari) dengan ukuran telur yang kecil. Gunakan sekat atau baki yang pas agar telur tidak terguling bebas saat diputar.
+                  </p>
+                  <p class="slide-subnote"><strong>Perlakuan:</strong> Jaga kestabilan suhu (~37.5 °C) dan kelembaban/sirkulasi agar butiran kecil tidak cepat dehidrasi.</p>
+                </article>
 
-            <div class="day-row">
-              <div class="day-badge">
-                <div class="day-badge-num">±21</div>
-                <div class="day-badge-unit">Hari</div>
-              </div>
-              <div>
-                <h3 class="day-detail-title">Telur Ayam</h3>
-                <p class="day-detail-text">Acuan standar (~37.5 °C); lakukan pembalikan rutin di masa inkubasi dan hentikan menjelang hari-hari akhir saat memasuki fase menetas.</p>
-              </div>
-            </div>
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 2 · Telur Ayam (±21 Hari)</span>
+                  <h3 class="slide-title">Telur Ayam — Acuan Inkubasi Standar</h3>
+                  <p class="slide-body">
+                    Umumnya menetas dalam ±21 hari dan dijadikan acuan dasar inkubasi pada kisaran suhu sekitar 37.5 °C. Lakukan pembalikan rutin pada masa inkubasi hingga menjelang fase akhir.
+                  </p>
+                  <p class="slide-subnote"><strong>Perlakuan:</strong> Hentikan pembalikan menjelang hari-hari terakhir agar embrio siap memecah cangkang.</p>
+                </article>
 
-            <div class="day-row">
-              <div class="day-badge">
-                <div class="day-badge-num">±28</div>
-                <div class="day-badge-unit">Hari</div>
-              </div>
-              <div>
-                <h3 class="day-detail-title">Telur Bebek / Itik</h3>
-                <p class="day-detail-text">Durasi inkubasi lebih panjang; perhatikan kelembaban dan pertukaran udara agar membran cangkang tidak mengering saat menetas.</p>
-              </div>
-            </div>
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 3 · Telur Bebek / Itik (±28 Hari)</span>
+                  <h3 class="slide-title">Telur Bebek / Itik — Durasi Lebih Panjang</h3>
+                  <p class="slide-body">
+                    Masa penetasannya lebih panjang (±28 hari) sehingga jadwal <span class="mono-tag">hatch_days</span> perlu disesuaikan dari nilai bawaan 21 hari.
+                  </p>
+                  <p class="slide-subnote"><strong>Perlakuan:</strong> Perhatikan kelembaban dan pertukaran udara agar membran dalam cangkang tidak terlalu mengering saat menetas.</p>
+                </article>
 
-            <div class="day-row">
-              <div class="day-badge">
-                <div class="day-badge-num">28–42+</div>
-                <div class="day-badge-unit">Hari</div>
-              </div>
-              <div>
-                <h3 class="day-detail-title">Unggas Ukuran Besar / Lainnya</h3>
-                <p class="day-detail-text">Masa penetasan lebih panjang sesuai spesies; pastikan ruang rak, jarak antarbutir, dan sirkulasi udara mencukupi tanpa bertumpuk.</p>
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 4 · Unggas Ukuran Besar / Lainnya (±28–42+ Hari)</span>
+                  <h3 class="slide-title">Telur Unggas Ukuran Besar / Lainnya</h3>
+                  <p class="slide-body">
+                    Seperti kalkun, angsa, atau unggas berukuran besar lainnya yang memiliki durasi penetasan lebih panjang sesuai spesiesnya.
+                  </p>
+                  <p class="slide-subnote"><strong>Perlakuan:</strong> Pastikan ruang boks, jarak antarbutir, dan pemerataan panas mencukupi tanpa saling bertumpuk.</p>
+                </article>
               </div>
             </div>
-          </div>
 
-          <!-- Kolom 2: Cara Merawat Anak Ayam (DOC) -->
-          <div id="perawatan-doc" style="--col-color: var(--accent-olive);">
-            <h2 class="col-heading">Rawat Anak Ayam (DOC)</h2>
-
-            <div class="doc-entry">
-              <div class="doc-meta">Fase Keluar Cangkang</div>
-              <h3 class="doc-title">Pengeringan Bulu &amp; Transisi</h3>
-              <p class="doc-text">Biarkan anak ayam menyelesaikan proses keluar dari cangkang dan mengeringkan bulunya di ruang hangat sebelum dipindahkan ke area <em>brooder</em>.</p>
-            </div>
-
-            <div class="doc-entry">
-              <div class="doc-meta">Suhu &amp; Sebaran</div>
-              <h3 class="doc-title">Kehangatan Tanpa Angin Langsung</h3>
-              <p class="doc-text">Jaga kehangatan stabil tanpa hembusan angin langsung; mengumpul rapat berarti kedinginan, menjauh berarti kepanasan, dan menyebar merata berarti nyaman.</p>
-            </div>
-
-            <div class="doc-entry">
-              <div class="doc-meta">Nutrisi Awal</div>
-              <h3 class="doc-title">Air Minum &amp; Pakan Starter</h3>
-              <p class="doc-text">Sediakan air minum bersih pada wadah dangkal agar tidak berisiko tenggelam serta pakan <em>starter</em> berbutir halus yang mudah dipatuk.</p>
-            </div>
-
-            <div class="doc-entry">
-              <div class="doc-meta">Lingkungan Brooder</div>
-              <h3 class="doc-title">Alas Tidak Licin &amp; Kebersihan</h3>
-              <p class="doc-text">Gunakan alas dengan pijakan yang tidak licin, bersihkan kotoran atau bagian lembab secara rutin, dan jaga sirkulasi udara tetap segar.</p>
+            <div class="slide-controls">
+              <div class="slide-btn-group">
+                <button type="button" class="slide-btn" onclick="moveSlide(2, -1)">
+                  <i data-lucide="chevron-left" style="width:16px;height:16px;"></i> Prev
+                </button>
+                <button type="button" class="slide-btn" onclick="moveSlide(2, 1)">
+                  Next <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+                </button>
+              </div>
+              <div class="slide-dots" id="dots-2"></div>
             </div>
           </div>
 
-          <!-- Kolom 3: Tentang Alat Smart Brooder & Komponen -->
-          <div id="tentang-alat" style="--col-color: var(--accent-espresso);">
-            <h2 class="col-heading">Tentang Alat &amp; Sistem</h2>
+          <figure class="story-media">
+            <div class="media-box">
+              <img src="image_f92ae5.jpg" alt="Perbandingan berbagai ukuran dan jenis telur unggas" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="media-placeholder" style="display:none;">Foto Berbagai Ukuran Telur<br>(<code>image_f92ae5.jpg</code>)</div>
+            </div>
+            <figcaption class="story-caption">
+              Perbedaan ukuran butir dan karakteristik cangkang memengaruhi lama hari penetasan serta perlakuannya.
+            </figcaption>
+          </figure>
+        </section>
 
-            <div class="sys-entry">
-              <div class="sys-thumb">ESP32<br>PID</div>
-              <div>
-                <div class="sys-top-meta">
-                  <span>Kontrol &amp; SSR-DA</span>
-                  <span>0–255</span>
-                </div>
-                <h3 class="sys-title">PID Time-Proportioned</h3>
-                <p class="sys-desc">Output PID (<span class="mono-tag">0–255</span>) diterjemahkan ke jendela siklus waktu (~2–5 detik) untuk <span class="mono-tag">SSR-DA</span> pada beban AC 220V.</p>
+        <!-- BLOK 3: FOTO DI KANAN | SLIDE SAAT MENETAS & PERAWATAN ANAK AYAM (DOC) -->
+        <section class="story-row" id="sec-doc" style="--row-accent: var(--accent-olive);">
+          <div>
+            <h2 class="story-heading">
+              <span>Saat Menetas &amp; Cara Merawat Anak Ayam (DOC)</span>
+              <span class="slide-counter" id="counter-3">1 / 4</span>
+            </h2>
+
+            <div class="slide-viewport">
+              <div class="slide-track" id="track-3">
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 1 · Keluar Cangkang</span>
+                  <h3 class="slide-title">Keluar Cangkang &amp; Pengeringan Bulu</h3>
+                  <p class="slide-body">
+                    Biarkan anak ayam (<em>Day Old Chick</em>) menyelesaikan proses keluar dari cangkang dan mengeringkan bulunya di ruang hangat sebelum dipindahkan ke area <em>brooder</em>.
+                  </p>
+                  <p class="slide-subnote">Hindari menarik paksa anak ayam dari cangkang agar tidak melukai pembuluh darah atau tali pusar.</p>
+                </article>
+
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 2 · Kehangatan &amp; Sebaran</span>
+                  <h3 class="slide-title">Kehangatan Stabil Tanpa Angin Langsung</h3>
+                  <p class="slide-body">
+                    Jaga kehangatan area <em>brooder</em> tanpa hembusan angin langsung. Amati sebaran anak ayam: mengumpul rapat berarti kedinginan, menjauh berarti kepanasan, dan menyebar merata berarti nyaman.
+                  </p>
+                  <p class="slide-subnote">Sebaran alami anak ayam menjadi indikator praktis kenyamanan suhu di sekitar pemanas.</p>
+                </article>
+
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 3 · Minum &amp; Pakan</span>
+                  <h3 class="slide-title">Air Minum Bersih &amp; Pakan Starter</h3>
+                  <p class="slide-body">
+                    Sediakan air minum bersih pada wadah yang aman dan dangkal agar anak ayam tidak berisiko tenggelam, serta pakan <em>starter</em> berbutir halus yang mudah dipatuk.
+                  </p>
+                  <p class="slide-subnote">Cek kebersihan wadah minum dan pakan secara rutin agar tidak tercemar kotoran atau alas.</p>
+                </article>
+
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 4 · Alas &amp; Kebersihan</span>
+                  <h3 class="slide-title">Alas Tidak Licin &amp; Kebersihan Rutin</h3>
+                  <p class="slide-body">
+                    Gunakan alas yang memberi pijakan tidak licin, bersihkan kotoran atau bagian yang lembab secara berkala, dan pertahankan sirkulasi udara tetap segar.
+                  </p>
+                  <p class="slide-subnote">Alas yang kering dan tidak licin membantu mencegah kaki anak ayam tergelincir serta menjaga udara tetap sehat.</p>
+                </article>
               </div>
             </div>
 
-            <div class="sys-entry">
-              <div class="sys-thumb">SMPS<br>12V→5V</div>
-              <div>
-                <div class="sys-top-meta">
-                  <span>Jalur Daya</span>
-                  <span>Buck 5V</span>
-                </div>
-                <h3 class="sys-title">SMPS 12V 3A + Buck Converter</h3>
-                <p class="sys-desc">SMPS 12V 3A menyuplai daya DC dan diturunkan via <em>buck converter</em> ke 5V untuk ESP32 serta sensor agar tetap stabil.</p>
+            <div class="slide-controls">
+              <div class="slide-btn-group">
+                <button type="button" class="slide-btn" onclick="moveSlide(3, -1)">
+                  <i data-lucide="chevron-left" style="width:16px;height:16px;"></i> Prev
+                </button>
+                <button type="button" class="slide-btn" onclick="moveSlide(3, 1)">
+                  Next <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+                </button>
               </div>
-            </div>
-
-            <div class="sys-entry">
-              <div class="sys-thumb">DB<br>Cloud</div>
-              <div>
-                <div class="sys-top-meta">
-                  <span>Supabase</span>
-                  <span>Sync</span>
-                </div>
-                <h3 class="sys-title">Single Source of Truth</h3>
-                <p class="sys-desc">Log disimpan pada <span class="mono-tag">sensor_logs</span> dan jadwal penetasan pada <span class="mono-tag">incubator_settings</span> agar web dan alat sinkron.</p>
-              </div>
-            </div>
-
-            <div class="sys-entry">
-              <div class="sys-thumb">Web<br>3 Page</div>
-              <div>
-                <div class="sys-top-meta">
-                  <span>Antarmuka</span>
-                  <span>Multi-Page</span>
-                </div>
-                <h3 class="sys-title">Dashboard, Tabel &amp; Info</h3>
-                <p class="sys-desc">Terdiri dari <span class="mono-tag">index.html</span> (grafik), <span class="mono-tag">data.html</span> (tabel riwayat), dan <span class="mono-tag">about.html</span> (info telur &amp; alat).</p>
-              </div>
+              <div class="slide-dots" id="dots-3"></div>
             </div>
           </div>
+
+          <figure class="story-media">
+            <div class="media-box">
+              <img src="image_f927a1.jpg" alt="Anak ayam baru menetas keluar dari cangkang" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="media-placeholder" style="display:none;">Foto Anak Ayam DOC<br>(<code>image_f927a1.jpg</code>)</div>
+            </div>
+            <figcaption class="story-caption">
+              Anak ayam baru menetas memerlukan kehangatan terjaga, pijakan yang aman, serta akses air minum dan pakan yang mudah.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- BLOK 4 (MENGULANG FOTO KIRI): SLIDE TENTANG ALAT & KOMPONEN SMART BROODER -->
+        <section class="story-row photo-left" id="sec-alat" style="--row-accent: var(--accent-espresso);">
+          <div>
+            <h2 class="story-heading">
+              <span>Tentang Alat Smart Brooder &amp; Komponen</span>
+              <span class="slide-counter" id="counter-4">1 / 4</span>
+            </h2>
+
+            <div class="slide-viewport">
+              <div class="slide-track" id="track-4">
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 1 · ESP32 &amp; SSR-DA</span>
+                  <h3 class="slide-title">Kontrol PID Time-Proportioned untuk SSR-DA</h3>
+                  <p class="slide-body">
+                    Mikrokontroler <strong>ESP32</strong> membaca sensor serta menghitung kontrol PID (<span class="mono-tag">0–255</span>) yang diterjemahkan ke jendela siklus waktu (~2–5 detik) untuk sakelar <strong>SSR-DA</strong> pada beban AC 220V.
+                  </p>
+                  <p class="slide-subnote">Menggantikan pengaturan pemanas manual dengan kendali otomatis yang lebih senyap dan terukur.</p>
+                </article>
+
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 2 · Catu Daya</span>
+                  <h3 class="slide-title">Jalur Daya Aman (SMPS 12V 3A + Buck Converter)</h3>
+                  <p class="slide-body">
+                    <strong>SMPS 12V 3A</strong> menyuplai daya DC dan diturunkan melalui <em>buck converter</em> ke 5V untuk ESP32 serta modul sensor agar tegangan tetap stabil.
+                  </p>
+                  <p class="slide-subnote">Memisahkan daya utama dan jalur tegangan kontrol yang stabil agar pembacaan dan kerja sistem lebih konsisten.</p>
+                </article>
+
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 3 · Cloud Database</span>
+                  <h3 class="slide-title">Single Source of Truth via Supabase</h3>
+                  <p class="slide-body">
+                    Log pembacaan disimpan pada <span class="mono-tag">sensor_logs</span> dan jadwal penetasan pada <span class="mono-tag">incubator_settings</span> di <strong>Supabase</strong> sehingga web dan perangkat tetap sinkron.
+                  </p>
+                  <p class="slide-subnote">Seluruh pemantauan riwayat dan pengaturan hari penetasan mengacu pada sumber data yang sama.</p>
+                </article>
+
+                <article class="info-slide">
+                  <span class="slide-tag">Slide 4 · Antarmuka Web</span>
+                  <h3 class="slide-title">Antarmuka Multi-Halaman</h3>
+                  <p class="slide-body">
+                    Antarmuka web terdiri dari <span class="mono-tag">index.html</span> (dashboard &amp; grafik), <span class="mono-tag">data.html</span> (tabel riwayat), dan <span class="mono-tag">about.html</span> (informasi telur &amp; alat).
+                  </p>
+                  <p class="slide-subnote">Memudahkan pemantauan real-time, penelusuran log data, serta akses panduan penetasan dan spesifikasi alat.</p>
+                </article>
+              </div>
+            </div>
+
+            <div class="slide-controls">
+              <div class="slide-btn-group">
+                <button type="button" class="slide-btn" onclick="moveSlide(4, -1)">
+                  <i data-lucide="chevron-left" style="width:16px;height:16px;"></i> Prev
+                </button>
+                <button type="button" class="slide-btn" onclick="moveSlide(4, 1)">
+                  Next <i data-lucide="chevron-right" style="width:16px;height:16px;"></i>
+                </button>
+              </div>
+              <div class="slide-dots" id="dots-4"></div>
+            </div>
+          </div>
+
+          <figure class="story-media">
+            <div class="media-box">
+              <img src="image_f92aac.png" alt="Sistem penetasan dan kontrol Smart Brooder" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="media-placeholder" style="display:none;">Foto Sistem Smart Brooder<br>(<code>image_f92aac.png</code>)</div>
+            </div>
+            <figcaption class="story-caption">
+              ESP32, SSR-DA, SMPS 12V 3A + Buck Converter, dan Supabase bekerja terintegrasi untuk kontrol serta pencatatan data.
+            </figcaption>
+          </figure>
         </section>
       </div>
     </main>
@@ -776,6 +849,49 @@
 
   <script>
     if (window.lucide) lucide.createIcons();
+
+    const slideState = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+    function getSlideCount(id) {
+      const track = document.getElementById(`track-${id}`);
+      return track ? track.children.length : 0;
+    }
+
+    function renderDots(id) {
+      const count = getSlideCount(id);
+      const dotsEl = document.getElementById(`dots-${id}`);
+      if (!dotsEl) return;
+      dotsEl.innerHTML = '';
+      for (let i = 0; i < count; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slide-dot' + (i === slideState[id] ? ' active' : '');
+        btn.setAttribute('aria-label', `Slide ${i + 1}`);
+        btn.onclick = () => goToSlide(id, i);
+        dotsEl.appendChild(btn);
+      }
+    }
+
+    function goToSlide(id, index) {
+      const count = getSlideCount(id);
+      if (!count) return;
+      slideState[id] = ((index % count) + count) % count;
+      const track = document.getElementById(`track-${id}`);
+      const counter = document.getElementById(`counter-${id}`);
+      if (track) {
+        track.style.transform = `translateX(-${slideState[id] * 100}%)`;
+      }
+      if (counter) {
+        counter.textContent = `${slideState[id] + 1} / ${count}`;
+      }
+      renderDots(id);
+    }
+
+    function moveSlide(id, delta) {
+      goToSlide(id, slideState[id] + delta);
+    }
+
+    [1, 2, 3, 4].forEach((id) => goToSlide(id, 0));
   </script>
 </body>
 </html>
