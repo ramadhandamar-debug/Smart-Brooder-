@@ -23,8 +23,8 @@
       --caramel-border: rgba(255, 244, 226, 0.22);
       --egg-brown: #8c5828;
       --egg-brown-dark: #4a2c11;
-      --card-bg: #fffdf9;
-      --card-soft: #f5ead8;
+      --card-blur: rgba(255, 253, 249, 0.72);
+      --card-soft: rgba(245, 234, 216, 0.78);
       --border-shell: rgba(140, 88, 40, 0.22);
       --text-primary: #2d1b0c;
       --text-muted: #65472c;
@@ -50,11 +50,15 @@
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       font-size: 17px;
-      background: var(--page-bright);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(234, 214, 190, 0.65), transparent 42%),
+        radial-gradient(circle at 86% 35%, rgba(168, 100, 37, 0.14), transparent 45%),
+        radial-gradient(circle at 55% 88%, rgba(224, 199, 168, 0.55), transparent 48%),
+        var(--page-bright);
       color: var(--text-primary);
     }
 
-    /* Sidebar benar-benar fixed agar tidak ikut ke-scroll */
+    /* Sidebar tetap fixed agar tidak ikut ke-scroll */
     .side-navbar {
       position: fixed;
       top: 0;
@@ -167,8 +171,7 @@
       margin-left: var(--sidebar-w);
       width: calc(100% - var(--sidebar-w));
       min-height: 100vh;
-      background: #fffdf9;
-      padding: 22px 24px 56px;
+      padding: 22px 24px 60px;
     }
 
     .portal-inner {
@@ -186,12 +189,12 @@
       gap: 14px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--border-shell);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .top-strip h1 {
       margin: 0;
-      font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+      font-size: clamp(1.7rem, 2.6vw, 2.25rem);
       font-weight: 800;
       color: var(--egg-brown-dark);
       letter-spacing: -0.025em;
@@ -199,33 +202,37 @@
 
     .top-strip p {
       margin: 6px 0 0;
-      font-size: 1rem;
-      line-height: 1.55;
+      font-size: 1.02rem;
+      line-height: 1.58;
       color: var(--text-muted);
-      max-width: 78ch;
+      max-width: 80ch;
     }
 
-    .quick-nav {
+    /* Poin 3: 4 tautan navigasi tanpa nomor, tanpa border, cukup garis bawah */
+    .underline-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.94rem;
-      font-weight: 700;
+      gap: 24px;
+      margin-bottom: 26px;
+      padding-bottom: 6px;
     }
 
-    .quick-nav a {
-      color: var(--egg-brown-dark);
+    .underline-link {
       text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--egg-brown-dark);
       padding-bottom: 4px;
-      border-bottom: 2px solid transparent;
+      border-bottom: 2px solid rgba(140, 88, 40, 0.45);
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .quick-nav a:hover {
+    .underline-link:hover {
       color: var(--accent-amber);
       border-bottom-color: var(--accent-amber);
     }
 
-    /* 1. BARIS 4 KARTU FOTO ATAS (tetap seperti yang cocok) */
+    /* 1. BARIS 4 KARTU FOTO ATAS */
     .showcase-4col {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -238,7 +245,6 @@
       border-radius: 14px;
       overflow: hidden;
       background: linear-gradient(155deg, var(--cocoa-soft) 0%, var(--card-soft) 100%);
-      border: 1px solid var(--border-shell);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -283,7 +289,7 @@
 
     .visual-title {
       margin: 0 0 5px;
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       font-weight: 800;
       line-height: 1.25;
       color: #ffffff;
@@ -291,7 +297,7 @@
 
     .visual-desc {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       line-height: 1.45;
       color: rgba(255, 248, 238, 0.92);
     }
@@ -315,7 +321,7 @@
       transform: scale(1.2);
     }
 
-    /* 2. BAGIAN FOTO + SLIDER INFORMASI DI BAWAHNYA */
+    /* 2. BAGIAN FOTO SLIDER + INFORMASI SLIDER */
     .photo-slider-section {
       padding: 28px 0;
       border-top: 1px solid var(--border-shell);
@@ -323,7 +329,7 @@
 
     .section-band-title {
       margin: 0 0 18px;
-      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      font-size: clamp(1.38rem, 2.05vw, 1.72rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--band-accent, var(--egg-brown-dark));
@@ -341,48 +347,71 @@
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--egg-brown-dark);
-      background: var(--card-soft);
-      border: 1px solid var(--border-shell);
+      background: var(--card-blur);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       padding: 4px 12px;
       border-radius: 999px;
     }
 
     .feature-slider-grid {
       display: grid;
-      grid-template-columns: minmax(290px, 0.85fr) minmax(0, 1.35fr);
+      grid-template-columns: minmax(300px, 0.88fr) minmax(0, 1.32fr);
       gap: 24px;
       align-items: center;
     }
 
-    .feature-photo-box {
-      position: relative;
-      height: 270px;
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--card-soft);
-      border: 1px solid var(--border-shell);
+    /* Slider foto */
+    .photo-slider-wrap {
+      min-width: 0;
     }
 
-    .feature-photo-box img {
+    .photo-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      border-radius: 14px;
+    }
+
+    .photo-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .photo-slide-item {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 270px;
+      scroll-snap-align: start;
+      overflow: hidden;
+      background: var(--card-soft);
+    }
+
+    .photo-slide-item img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .feature-photo-label {
+    .photo-slide-caption {
       position: absolute;
       left: 12px;
+      right: 12px;
       bottom: 12px;
-      background: rgba(45, 27, 12, 0.84);
+      background: rgba(45, 27, 12, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: #fff8ee;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
     }
 
-    /* Slider informasi yang bisa digeser */
+    /* Poin 2: Blur background tanpa border & tanpa line berwarna di samping */
     .info-slider-wrap {
       min-width: 0;
     }
@@ -404,9 +433,10 @@
       flex: 0 0 100%;
       width: 100%;
       scroll-snap-align: start;
-      background: var(--card-bg);
-      border: 1px solid var(--border-shell);
-      border-left: 5px solid var(--band-accent, var(--egg-brown));
+      background: var(--card-blur);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 28px rgba(74, 44, 17, 0.08);
       border-radius: 14px;
       padding: 22px 24px;
     }
@@ -423,7 +453,7 @@
 
     .slide-heading {
       margin: 0 0 8px;
-      font-size: 1.28rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--egg-brown-dark);
       line-height: 1.28;
@@ -431,7 +461,7 @@
 
     .slide-text {
       margin: 0;
-      font-size: 1.02rem;
+      font-size: 1.03rem;
       line-height: 1.68;
       color: var(--text-primary);
     }
@@ -439,8 +469,8 @@
     .slide-extra {
       margin: 12px 0 0;
       padding-top: 10px;
-      border-top: 1px dashed rgba(140, 88, 40, 0.24);
-      font-size: 0.95rem;
+      border-top: 1px dashed rgba(140, 88, 40, 0.22);
+      font-size: 0.96rem;
       line-height: 1.58;
       color: var(--text-muted);
     }
@@ -450,34 +480,34 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .slider-btns {
       display: flex;
-      gap: 8px;
+      gap: 10px;
     }
 
+    /* Poin 4: Tombol Prev dan Next tanpa border */
     .slider-btn {
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--egg-brown-dark);
-      background: var(--card-bg);
-      border: 1px solid var(--border-shell);
+      background: transparent;
+      border: none;
       border-radius: 10px;
-      padding: 9px 15px;
+      padding: 7px 12px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .slider-btn:hover {
-      background: var(--caramel-top);
-      color: #fff8ee;
-      border-color: var(--caramel-top);
+      background: rgba(168, 100, 37, 0.14);
+      color: var(--caramel-bottom);
     }
 
     .slider-dots {
@@ -487,8 +517,8 @@
     }
 
     .slider-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       border: none;
       padding: 0;
@@ -507,7 +537,6 @@
       font-size: 0.88rem;
       font-weight: 700;
       background: var(--card-soft);
-      border: 1px solid var(--border-shell);
       color: var(--egg-brown-dark);
       padding: 1px 7px;
       border-radius: 6px;
@@ -520,8 +549,8 @@
       .feature-slider-grid {
         grid-template-columns: 1fr;
       }
-      .feature-photo-box {
-        height: 230px;
+      .photo-slide-item {
+        height: 235px;
       }
     }
 
@@ -605,14 +634,15 @@
           <h1>Informasi Telur, Fakta &amp; Tentang Alat</h1>
           <p>Kestabilan suhu dan kelembaban udara menentukan perkembangan embrio sejak hari pertama hingga menetas serta arsitektur kontrol otomatis Smart Brooder.</p>
         </div>
-        <nav class="quick-nav">
-          <a href="#sorotan-foto">Foto &amp; Fakta</a>
-          <a href="#slider-fakta">Suhu &amp; Inkubasi</a>
-          <a href="#slider-jenis">Jenis &amp; Perlakuan</a>
-          <a href="#slider-doc">Anak Ayam (DOC)</a>
-          <a href="#slider-alat">Tentang Alat</a>
-        </nav>
       </header>
+
+      <!-- Poin 3: 4 bagian tanpa nomor, tanpa border, cukup garis bawah -->
+      <nav class="underline-nav" aria-label="Navigasi Bagian">
+        <a href="#slider-fakta" class="underline-link">Informasi &amp; Fakta Telur</a>
+        <a href="#slider-jenis" class="underline-link">Jenis Telur &amp; Perlakuan</a>
+        <a href="#slider-doc" class="underline-link">Anak Ayam (DOC)</a>
+        <a href="#slider-alat" class="underline-link">Tentang Alat &amp; Komponen</a>
+      </nav>
 
       <!-- 1. 4 KARTU FOTO DI ATAS -->
       <section id="sorotan-foto" aria-label="Sorotan Foto &amp; Fakta Telur">
@@ -662,7 +692,7 @@
         </div>
       </section>
 
-      <!-- 2. FOTO + SLIDER INFORMASI: SUHU & FAKTA PENETASAN -->
+      <!-- 2. FOTO SLIDER + INFORMASI SLIDER: SUHU & FAKTA PENETASAN -->
       <section class="photo-slider-section" id="slider-fakta" style="--band-accent: var(--accent-amber);">
         <h2 class="section-band-title">
           <span>Informasi &amp; Fakta Penetasan Telur</span>
@@ -670,47 +700,66 @@
         </h2>
 
         <div class="feature-slider-grid">
-          <div class="feature-photo-box">
-            <img src="image_f92aac.png" alt="Susunan telur pada jalur rak inkubasi" onerror="this.style.display='none'" />
-            <span class="feature-photo-label">Susunan &amp; Pemantauan Telur</span>
+          <div class="photo-slider-wrap">
+            <div class="photo-carousel" data-photo-slider="fakta">
+              <div class="photo-slide-item">
+                <img src="image_f92aac.png" alt="Susunan telur pada jalur rak inkubasi" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 1 · Susunan Telur di Jalur Rak</span>
+              </div>
+              <div class="photo-slide-item">
+                <img src="image_f92ae5.jpg" alt="Perbandingan berbagai ukuran telur" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 2 · Variasi Ukuran &amp; Cangkang Telur</span>
+              </div>
+              <div class="photo-slide-item">
+                <img src="image_f927a1.jpg" alt="Anak ayam menetas dari cangkang" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 3 · Fase Akhir Menetas</span>
+              </div>
+            </div>
+            <div class="slider-bar">
+              <div class="slider-btns">
+                <button type="button" class="slider-btn" data-photo-prev="fakta">Prev</button>
+                <button type="button" class="slider-btn" data-photo-next="fakta">Next</button>
+              </div>
+              <div class="slider-dots" data-photo-dots="fakta"></div>
+            </div>
           </div>
 
           <div class="info-slider-wrap">
             <div class="info-carousel" data-slider="fakta">
               <article class="info-card-slide">
-                <span class="slide-kicker">1 · Suhu Acuan</span>
+                <span class="slide-kicker">Suhu Acuan</span>
                 <h3 class="slide-heading">Suhu Acuan Umum (~37.5 °C)</h3>
                 <p class="slide-text">
                   Kisaran suhu sekitar 37.5 °C sering dijadikan acuan dasar inkubasi telur unggas; fluktuasi besar atau <em>overshoot</em> berlebih berisiko mengganggu perkembangan embrio.
                 </p>
-                <p class="slide-extra">Geser ke kanan (atau klik Next) untuk melihat masa inkubasi, kelembaban/sirkulasi, dan pembalikan telur.</p>
+                <p class="slide-extra">Informasi bergeser otomatis atau bisa digeser manual lewat tombol Prev/Next maupun geser layar.</p>
               </article>
 
               <article class="info-card-slide">
-                <span class="slide-kicker">2 · Masa Inkubasi</span>
+                <span class="slide-kicker">Masa Inkubasi</span>
                 <h3 class="slide-heading">Masa Inkubasi &amp; Estimasi Hari</h3>
                 <p class="slide-text">
                   Telur ayam umumnya memerlukan waktu sekitar 21 hari (bisa disesuaikan di menu pengaturan tanggal masuk telur pada dashboard).
                 </p>
-                <p class="slide-extra">Tanggal masuk (<span class="mono-tag">day_one</span>) dan jumlah hari (<span class="mono-tag">hatch_days</span>) mengikuti pengaturan inkubator.</p>
+                <p class="slide-extra">Tanggal masuk (<span class="mono-tag">day_one</span>) dan durasi hari (<span class="mono-tag">hatch_days</span>) tersinkron dengan pengaturan inkubator.</p>
               </article>
 
               <article class="info-card-slide">
-                <span class="slide-kicker">3 · Kelembaban &amp; Udara</span>
+                <span class="slide-kicker">Kelembaban &amp; Udara</span>
                 <h3 class="slide-heading">Kelembaban Udara &amp; Sirkulasi</h3>
                 <p class="slide-text">
                   Kelembaban membantu menjaga keseimbangan penguapan cairan telur dan mencegah cangkang mengering terlalu cepat saat fase penetasan.
                 </p>
-                <p class="slide-extra">Sirkulasi udara yang merata membantu menjaga distribusi suhu dan kelembaban di dalam boks.</p>
+                <p class="slide-extra">Sirkulasi udara yang merata membantu menjaga distribusi suhu dan kelembaban di dalam ruang inkubator.</p>
               </article>
 
               <article class="info-card-slide">
-                <span class="slide-kicker">4 · Pembalikan Telur</span>
+                <span class="slide-kicker">Pembalikan Telur</span>
                 <h3 class="slide-heading">Pembalikan Telur &amp; Fase Menetas</h3>
                 <p class="slide-text">
                   Pada fase inkubasi awal hingga menjelang hari-hari akhir, pembalikan berkala membantu mencegah embrio menempel pada membran cangkang, lalu dihentikan menjelang menetas.
                 </p>
-                <p class="slide-extra">Hentikan pembalikan menjelang hari-hari akhir agar anak unggas dapat memposisikan diri keluar.</p>
+                <p class="slide-extra">Biarkan posisi telur tenang menjelang hari-hari akhir agar anak unggas dapat memposisikan diri keluar.</p>
               </article>
             </div>
 
@@ -725,7 +774,7 @@
         </div>
       </section>
 
-      <!-- 3. FOTO + SLIDER INFORMASI: PERBEDAAN WAKTU PENETASAN & PERLAKUAN TIAP JENIS TELUR -->
+      <!-- 3. FOTO SLIDER + INFORMASI SLIDER: PERBEDAAN WAKTU PENETASAN & PERLAKUAN TIAP JENIS TELUR -->
       <section class="photo-slider-section" id="slider-jenis" style="--band-accent: var(--accent-terracotta);">
         <h2 class="section-band-title">
           <span>Perbedaan Waktu Penetasan &amp; Perlakuan Tiap Jenis Telur</span>
@@ -733,9 +782,28 @@
         </h2>
 
         <div class="feature-slider-grid">
-          <div class="feature-photo-box">
-            <img src="image_f92ae5.jpg" alt="Perbandingan berbagai ukuran dan jenis telur unggas" onerror="this.style.display='none'" />
-            <span class="feature-photo-label">Perbandingan Ukuran &amp; Jenis Telur</span>
+          <div class="photo-slider-wrap">
+            <div class="photo-carousel" data-photo-slider="jenis">
+              <div class="photo-slide-item">
+                <img src="image_f92ae5.jpg" alt="Perbandingan berbagai ukuran dan jenis telur unggas" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 1 · Perbandingan Ukuran &amp; Jenis Telur</span>
+              </div>
+              <div class="photo-slide-item">
+                <img src="image_f92aac.png" alt="Penataan telur pada jalur rak" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 2 · Penataan &amp; Jarak Antarbutir</span>
+              </div>
+              <div class="photo-slide-item">
+                <img src="image_f927a1.jpg" alt="Hasil penetasan telur" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 3 · Fase Akhir Menetas</span>
+              </div>
+            </div>
+            <div class="slider-bar">
+              <div class="slider-btns">
+                <button type="button" class="slider-btn" data-photo-prev="jenis">Prev</button>
+                <button type="button" class="slider-btn" data-photo-next="jenis">Next</button>
+              </div>
+              <div class="slider-dots" data-photo-dots="jenis"></div>
+            </div>
           </div>
 
           <div class="info-slider-wrap">
@@ -788,7 +856,7 @@
         </div>
       </section>
 
-      <!-- 4. FOTO + SLIDER INFORMASI: SAAT MENETAS & CARA MERAWAT ANAK AYAM (DOC) -->
+      <!-- 4. FOTO SLIDER + INFORMASI SLIDER: SAAT MENETAS & CARA MERAWAT ANAK AYAM (DOC) -->
       <section class="photo-slider-section" id="slider-doc" style="--band-accent: var(--accent-olive);">
         <h2 class="section-band-title">
           <span>Saat Menetas &amp; Cara Merawat Anak Ayam (DOC)</span>
@@ -796,15 +864,34 @@
         </h2>
 
         <div class="feature-slider-grid">
-          <div class="feature-photo-box">
-            <img src="image_f927a1.jpg" alt="Anak ayam baru menetas keluar dari cangkang" onerror="this.style.display='none'" />
-            <span class="feature-photo-label">Anak Ayam Baru Menetas (DOC)</span>
+          <div class="photo-slider-wrap">
+            <div class="photo-carousel" data-photo-slider="doc">
+              <div class="photo-slide-item">
+                <img src="image_f927a1.jpg" alt="Anak ayam baru menetas keluar dari cangkang" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 1 · Anak Ayam Baru Menetas (DOC)</span>
+              </div>
+              <div class="photo-slide-item">
+                <img src="image_f92aac.png" alt="Area rak penetasan" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 2 · Transisi Ruang Hangat</span>
+              </div>
+              <div class="photo-slide-item">
+                <img src="image_f92ae5.jpg" alt="Perbandingan ukuran unggas" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 3 · Pemantauan Pertumbuhan Awal</span>
+              </div>
+            </div>
+            <div class="slider-bar">
+              <div class="slider-btns">
+                <button type="button" class="slider-btn" data-photo-prev="doc">Prev</button>
+                <button type="button" class="slider-btn" data-photo-next="doc">Next</button>
+              </div>
+              <div class="slider-dots" data-photo-dots="doc"></div>
+            </div>
           </div>
 
           <div class="info-slider-wrap">
             <div class="info-carousel" data-slider="doc">
               <article class="info-card-slide">
-                <span class="slide-kicker">1 · Keluar Cangkang</span>
+                <span class="slide-kicker">Keluar Cangkang</span>
                 <h3 class="slide-heading">Pengeringan Bulu &amp; Pemindahan</h3>
                 <p class="slide-text">
                   Biarkan anak ayam menyelesaikan proses keluar dari cangkang dan mengeringkan bulunya di ruang hangat sebelum dipindahkan ke area <em>brooder</em>.
@@ -813,7 +900,7 @@
               </article>
 
               <article class="info-card-slide">
-                <span class="slide-kicker">2 · Kehangatan &amp; Sebaran</span>
+                <span class="slide-kicker">Kehangatan &amp; Sebaran</span>
                 <h3 class="slide-heading">Kehangatan Stabil Tanpa Angin Langsung</h3>
                 <p class="slide-text">
                   Jaga kehangatan area <em>brooder</em> tanpa hembusan angin langsung; mengumpul rapat menandakan kedinginan, menjauh menandakan kepanasan, dan menyebar merata menandakan nyaman.
@@ -822,7 +909,7 @@
               </article>
 
               <article class="info-card-slide">
-                <span class="slide-kicker">3 · Air Minum &amp; Pakan</span>
+                <span class="slide-kicker">Air Minum &amp; Pakan</span>
                 <h3 class="slide-heading">Air Minum Bersih &amp; Pakan Starter</h3>
                 <p class="slide-text">
                   Sediakan air minum bersih pada wadah dangkal/aman agar tidak tenggelam, serta pakan <em>starter</em> berbutir halus yang mudah dipatuk.
@@ -831,7 +918,7 @@
               </article>
 
               <article class="info-card-slide">
-                <span class="slide-kicker">4 · Alas &amp; Kebersihan</span>
+                <span class="slide-kicker">Alas &amp; Kebersihan</span>
                 <h3 class="slide-heading">Alas Tidak Licin &amp; Kebersihan Rutin</h3>
                 <p class="slide-text">
                   Gunakan alas dengan pijakan yang tidak licin, bersihkan kotoran atau bagian lembab secara berkala, dan pertahankan sirkulasi udara tetap segar.
@@ -851,7 +938,7 @@
         </div>
       </section>
 
-      <!-- 5. FOTO + SLIDER INFORMASI: TENTANG ALAT & KOMPONEN SMART BROODER -->
+      <!-- 5. FOTO SLIDER + INFORMASI SLIDER: TENTANG ALAT & KOMPONEN SMART BROODER -->
       <section class="photo-slider-section" id="slider-alat" style="--band-accent: var(--accent-espresso);">
         <h2 class="section-band-title">
           <span>Tentang Alat Smart Brooder &amp; Komponen</span>
@@ -859,15 +946,34 @@
         </h2>
 
         <div class="feature-slider-grid">
-          <div class="feature-photo-box">
-            <img src="image_f92aac.png" alt="Sistem penetasan dan kontrol Smart Brooder" onerror="this.style.display='none'" />
-            <span class="feature-photo-label">ESP32 · SSR-DA · SMPS · Supabase</span>
+          <div class="photo-slider-wrap">
+            <div class="photo-carousel" data-photo-slider="alat">
+              <div class="photo-slide-item">
+                <img src="image_f92aac.png" alt="Sistem penetasan dan kontrol Smart Brooder" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 1 · Ruang Inkubasi &amp; Pemantauan</span>
+              </div>
+              <div class="photo-slide-item">
+                <img src="image_f927a1.jpg" alt="Hasil penetasan pada sistem brooder" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 2 · Hasil Penetasan &amp; Brooding</span>
+              </div>
+              <div class="photo-slide-item">
+                <img src="image_f92ae5.jpg" alt="Berbagai jenis telur unggas" onerror="this.style.display='none'" />
+                <span class="photo-slide-caption">Foto 3 · Dukungan Multi-Jenis Telur</span>
+              </div>
+            </div>
+            <div class="slider-bar">
+              <div class="slider-btns">
+                <button type="button" class="slider-btn" data-photo-prev="alat">Prev</button>
+                <button type="button" class="slider-btn" data-photo-next="alat">Next</button>
+              </div>
+              <div class="slider-dots" data-photo-dots="alat"></div>
+            </div>
           </div>
 
           <div class="info-slider-wrap">
             <div class="info-carousel" data-slider="alat">
               <article class="info-card-slide">
-                <span class="slide-kicker">1 · ESP32 &amp; SSR-DA</span>
+                <span class="slide-kicker">ESP32 &amp; SSR-DA</span>
                 <h3 class="slide-heading">Kontrol PID Time-Proportioned untuk SSR-DA</h3>
                 <p class="slide-text">
                   Output PID (<span class="mono-tag">0–255</span>) pada <strong>ESP32</strong> diterjemahkan ke jendela siklus waktu (sekitar 2–5 detik) agar cocok untuk <span class="mono-tag">SSR-DA</span> pada beban AC 220V.
@@ -876,7 +982,7 @@
               </article>
 
               <article class="info-card-slide">
-                <span class="slide-kicker">2 · Jalur Daya</span>
+                <span class="slide-kicker">Jalur Daya</span>
                 <h3 class="slide-heading">Jalur Daya Aman (SMPS + Buck Converter)</h3>
                 <p class="slide-text">
                   <strong>SMPS 12V 3A</strong> menyuplai daya DC dan diturunkan melalui <em>buck converter</em> ke 5V untuk ESP32 serta sensor agar tegangan tetap stabil.
@@ -885,7 +991,7 @@
               </article>
 
               <article class="info-card-slide">
-                <span class="slide-kicker">3 · Cloud Database</span>
+                <span class="slide-kicker">Cloud Database</span>
                 <h3 class="slide-heading">Single Source of Truth via Supabase</h3>
                 <p class="slide-text">
                   Log pembacaan disimpan pada <span class="mono-tag">sensor_logs</span> dan jadwal penetasan pada <span class="mono-tag">incubator_settings</span> sehingga web dan perangkat tetap sinkron.
@@ -894,7 +1000,7 @@
               </article>
 
               <article class="info-card-slide">
-                <span class="slide-kicker">4 · Antarmuka Web</span>
+                <span class="slide-kicker">Antarmuka Web</span>
                 <h3 class="slide-heading">Antarmuka Multi-Halaman</h3>
                 <p class="slide-text">
                   Terdiri dari <span class="mono-tag">index.html</span> (dashboard &amp; grafik), <span class="mono-tag">data.html</span> (tabel riwayat), dan <span class="mono-tag">about.html</span> (informasi telur &amp; alat).
@@ -922,74 +1028,124 @@
         window.lucide.createIcons();
       }
 
-      document.querySelectorAll('.info-carousel').forEach((carousel) => {
-        const key = carousel.getAttribute('data-slider');
-        const slides = Array.from(carousel.children);
+      function setupCarousel({
+        carouselEl,
+        dotsEl,
+        counterEl,
+        prevBtn,
+        nextBtn,
+        autoMs = 4500,
+        pauseOnHover = null
+      }) {
+        if (!carouselEl) return;
+        const slides = Array.from(carouselEl.children);
         const total = slides.length;
-        const dotsBox = document.querySelector(`[data-dots="${key}"]`);
-        const counterEl = document.querySelector(`[data-counter="${key}"]`);
-        const prevBtn = document.querySelector(`[data-prev="${key}"]`);
-        const nextBtn = document.querySelector(`[data-next="${key}"]`);
-
         if (!total) return;
 
         let activeIndex = 0;
+        let autoTimer = null;
+        let pauseUntil = 0;
 
-        function updateUI(idx) {
+        function getStepWidth() {
+          return Math.max(1, carouselEl.clientWidth);
+        }
+
+        function syncDotsAndCounter(idx) {
           activeIndex = ((idx % total) + total) % total;
           if (counterEl) {
             counterEl.textContent = `${activeIndex + 1} / ${total}`;
           }
-          if (dotsBox) {
-            Array.from(dotsBox.children).forEach((dot, i) => {
+          if (dotsEl) {
+            Array.from(dotsEl.children).forEach((dot, i) => {
               dot.classList.toggle('active', i === activeIndex);
             });
           }
         }
 
-        function goTo(idx) {
+        function goTo(idx, userTriggered = false) {
           const targetIdx = ((idx % total) + total) % total;
-          carousel.scrollTo({
-            left: targetIdx * carousel.clientWidth,
+          if (userTriggered) {
+            pauseUntil = Date.now() + 8000;
+          }
+          carouselEl.scrollTo({
+            left: targetIdx * getStepWidth(),
             behavior: 'smooth'
           });
-          updateUI(targetIdx);
+          syncDotsAndCounter(targetIdx);
         }
 
-        if (dotsBox) {
-          dotsBox.innerHTML = '';
+        if (dotsEl) {
+          dotsEl.innerHTML = '';
           slides.forEach((_, i) => {
             const dot = document.createElement('button');
             dot.type = 'button';
             dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
             dot.setAttribute('aria-label', `Slide ${i + 1}`);
-            dot.addEventListener('click', () => goTo(i));
-            dotsBox.appendChild(dot);
+            dot.addEventListener('click', () => goTo(i, true));
+            dotsEl.appendChild(dot);
           });
         }
 
         if (prevBtn) {
-          prevBtn.addEventListener('click', () => goTo(activeIndex - 1));
+          prevBtn.addEventListener('click', () => goTo(activeIndex - 1, true));
         }
         if (nextBtn) {
-          nextBtn.addEventListener('click', () => goTo(activeIndex + 1));
+          nextBtn.addEventListener('click', () => goTo(activeIndex + 1, true));
         }
 
-        let scrollTimer = null;
-        carousel.addEventListener('scroll', () => {
-          clearTimeout(scrollTimer);
-          scrollTimer = setTimeout(() => {
-            const w = carousel.clientWidth || 1;
-            const nearest = Math.round(carousel.scrollLeft / w);
-            updateUI(nearest);
-          }, 60);
+        let scrollDebounce = null;
+        carouselEl.addEventListener('scroll', () => {
+          pauseUntil = Date.now() + 5000;
+          clearTimeout(scrollDebounce);
+          scrollDebounce = setTimeout(() => {
+            const nearest = Math.round(carouselEl.scrollLeft / getStepWidth());
+            syncDotsAndCounter(nearest);
+          }, 70);
         }, { passive: true });
 
         window.addEventListener('resize', () => {
-          carousel.scrollLeft = activeIndex * carousel.clientWidth;
+          carouselEl.scrollLeft = activeIndex * getStepWidth();
         });
 
-        updateUI(0);
+        let isHovered = false;
+        if (pauseOnHover) {
+          pauseOnHover.addEventListener('mouseenter', () => { isHovered = true; });
+          pauseOnHover.addEventListener('mouseleave', () => { isHovered = false; });
+        }
+
+        if (autoMs > 0 && total > 1) {
+          autoTimer = setInterval(() => {
+            if (isHovered || Date.now() < pauseUntil || document.hidden) return;
+            goTo(activeIndex + 1, false);
+          }, autoMs);
+        }
+
+        carouselEl.scrollLeft = 0;
+        syncDotsAndCounter(0);
+      }
+
+      ['fakta', 'jenis', 'doc', 'alat'].forEach((key, idx) => {
+        const sectionEl = document.getElementById(`slider-${key}`);
+
+        setupCarousel({
+          carouselEl: document.querySelector(`[data-slider="${key}"]`),
+          dotsEl: document.querySelector(`[data-dots="${key}"]`),
+          counterEl: document.querySelector(`[data-counter="${key}"]`),
+          prevBtn: document.querySelector(`[data-prev="${key}"]`),
+          nextBtn: document.querySelector(`[data-next="${key}"]`),
+          autoMs: 4500 + idx * 500,
+          pauseOnHover: sectionEl
+        });
+
+        setupCarousel({
+          carouselEl: document.querySelector(`[data-photo-slider="${key}"]`),
+          dotsEl: document.querySelector(`[data-photo-dots="${key}"]`),
+          counterEl: null,
+          prevBtn: document.querySelector(`[data-photo-prev="${key}"]`),
+          nextBtn: document.querySelector(`[data-photo-next="${key}"]`),
+          autoMs: 5200 + idx * 600,
+          pauseOnHover: sectionEl
+        });
       });
     });
   </script>
