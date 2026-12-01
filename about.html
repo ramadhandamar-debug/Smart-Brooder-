@@ -209,10 +209,11 @@
       max-width: 82ch;
     }
 
-    /* 1. Shortcut 4 bagian: tanpa border, tanpa nomor, hanya underline */
+    /* 1. Shortcut 4 bagian rata kanan ke kiri, tanpa border, tanpa nomor, pakai underline */
     .shortcut-underline-nav {
       display: flex;
       flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 26px;
       margin-bottom: 24px;
     }
@@ -248,6 +249,28 @@
       order: -1;
     }
 
+    /* 2. Layout khusus bagian pertama: foto besar di atas, informasi di bawah */
+    .story-row.top-photo-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 22px;
+    }
+
+    .story-row.top-photo-layout .story-media {
+      width: 100%;
+    }
+
+    .story-row.top-photo-layout .photo-slide {
+      height: 380px;
+    }
+
+    .story-row.top-photo-layout .slide-body,
+    .story-row.top-photo-layout .slide-subnote {
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
     .story-heading {
       margin: 0 0 16px;
       font-size: clamp(1.36rem, 2vw, 1.72rem);
@@ -273,7 +296,7 @@
       border-radius: 999px;
     }
 
-    /* 2. Slider informasi tanpa border / tanpa kotak coklat di samping */
+    /* Slider informasi tanpa border / tanpa kotak coklat di samping */
     .info-viewport {
       overflow-x: auto;
       scroll-snap-type: x mandatory;
@@ -387,7 +410,7 @@
       transform: scale(1.22);
     }
 
-    /* 3. Slider foto otomatis + manual */
+    /* Slider foto otomatis + manual */
     .story-media {
       margin: 0;
       min-width: 0;
@@ -460,8 +483,9 @@
       .story-row.photo-left .story-media {
         order: 0;
       }
-      .photo-slide {
-        height: 235px;
+      .photo-slide,
+      .story-row.top-photo-layout .photo-slide {
+        height: 245px;
       }
     }
 
@@ -494,6 +518,9 @@
         margin-left: 0;
         width: 100%;
         padding: 18px 14px 40px;
+      }
+      .shortcut-underline-nav {
+        justify-content: flex-start;
       }
     }
   </style>
@@ -542,7 +569,7 @@
         </p>
       </header>
 
-      <!-- Shortcut 4 bagian: tanpa border, tanpa nomor, pakai underline -->
+      <!-- 1. Shortcut 4 bagian rata kanan ke kiri: tanpa border, tanpa nomor, pakai underline -->
       <nav class="shortcut-underline-nav" aria-label="Navigasi Bagian">
         <a href="#sec-fakta" class="shortcut-underline-link">Suhu &amp; Fakta Telur</a>
         <a href="#sec-jenis" class="shortcut-underline-link">Jenis, Waktu &amp; Perlakuan</a>
@@ -550,8 +577,35 @@
         <a href="#sec-alat" class="shortcut-underline-link">Tentang Alat &amp; Komponen</a>
       </nav>
 
-      <!-- BLOK 1: FOTO KANAN | SLIDE INFORMASI (SUHU & FAKTA TELUR) -->
-      <section class="story-row" id="sec-fakta" style="--row-accent: var(--accent-amber);">
+      <!-- BLOK 1: FOTO BESAR DI ATAS | SLIDE INFORMASI DI BAWAHNYA (RATA KANAN-KIRI & OTOMATIS) -->
+      <section class="story-row top-photo-layout" id="sec-fakta" style="--row-accent: var(--accent-amber);">
+        <figure class="story-media">
+          <div class="photo-viewport" data-photo-slider="fakta">
+            <div class="photo-slide">
+              <img src="image_f92aac.png" alt="Susunan telur pada jalur rak inkubasi" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback" style="display:none;">Foto Susunan Telur<br>(<code>image_f92aac.png</code>)</div>
+            </div>
+            <div class="photo-slide">
+              <img src="image_f92ae5.jpg" alt="Perbandingan berbagai ukuran telur" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback" style="display:none;">Foto Variasi Ukuran Telur<br>(<code>image_f92ae5.jpg</code>)</div>
+            </div>
+            <div class="photo-slide">
+              <img src="image_f927a1.jpg" alt="Anak ayam baru menetas" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="photo-fallback" style="display:none;">Foto Fase Menetas<br>(<code>image_f927a1.jpg</code>)</div>
+            </div>
+          </div>
+          <div class="slide-controls">
+            <div class="slide-btn-group">
+              <button type="button" class="slide-btn" data-photo-prev="fakta">Prev</button>
+              <button type="button" class="slide-btn" data-photo-next="fakta">Next</button>
+            </div>
+            <div class="slide-dots" data-photo-dots="fakta"></div>
+          </div>
+          <figcaption class="story-caption">
+            Penataan telur di jalur rak memudahkan pengecekan kondisi telur dan menjaga jarak sirkulasi udara.
+          </figcaption>
+        </figure>
+
         <div>
           <h2 class="story-heading">
             <span>Informasi &amp; Fakta Penetasan Telur</span>
@@ -604,33 +658,6 @@
             <div class="slide-dots" data-info-dots="fakta"></div>
           </div>
         </div>
-
-        <figure class="story-media">
-          <div class="photo-viewport" data-photo-slider="fakta">
-            <div class="photo-slide">
-              <img src="image_f92aac.png" alt="Susunan telur pada jalur rak inkubasi" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="photo-fallback" style="display:none;">Foto Susunan Telur<br>(<code>image_f92aac.png</code>)</div>
-            </div>
-            <div class="photo-slide">
-              <img src="image_f92ae5.jpg" alt="Perbandingan berbagai ukuran telur" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="photo-fallback" style="display:none;">Foto Variasi Ukuran Telur<br>(<code>image_f92ae5.jpg</code>)</div>
-            </div>
-            <div class="photo-slide">
-              <img src="image_f927a1.jpg" alt="Anak ayam baru menetas" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="photo-fallback" style="display:none;">Foto Fase Menetas<br>(<code>image_f927a1.jpg</code>)</div>
-            </div>
-          </div>
-          <div class="slide-controls">
-            <div class="slide-btn-group">
-              <button type="button" class="slide-btn" data-photo-prev="fakta">Prev</button>
-              <button type="button" class="slide-btn" data-photo-next="fakta">Next</button>
-            </div>
-            <div class="slide-dots" data-photo-dots="fakta"></div>
-          </div>
-          <figcaption class="story-caption">
-            Penataan telur di jalur rak memudahkan pengecekan kondisi telur dan menjaga jarak sirkulasi udara.
-          </figcaption>
-        </figure>
       </section>
 
       <!-- BLOK 2: FOTO KIRI | SLIDE INFORMASI (JENIS TELUR, WAKTU PENETASAN & PERLAKUANNYA) -->
