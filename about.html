@@ -177,10 +177,9 @@
       margin: 0 auto;
     }
 
-    /* 5. Header diperbesar & tanpa subjudul panjang */
+    /* Header diperbesar & tanpa garis */
     .ipb-header {
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-shell);
+      padding-bottom: 14px;
       margin-bottom: 18px;
     }
 
@@ -202,7 +201,7 @@
       line-height: 1.15;
     }
 
-    /* 1. Shortcut 4 bagian rata tengah, tanpa border, tanpa nomor, pakai underline */
+    /* Shortcut 4 bagian rata tengah, tanpa border, tanpa nomor, pakai underline */
     .shortcut-underline-nav {
       display: flex;
       flex-wrap: wrap;
@@ -228,14 +227,13 @@
       border-bottom-color: var(--accent-amber);
     }
 
-    /* Baris konten selang-seling foto kanan & kiri */
+    /* Baris konten selang-seling foto kanan & kiri, tanpa garis pemisah */
     .story-row {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.88fr);
       gap: 28px;
       align-items: center;
-      padding: 28px 0;
-      border-top: 1px solid var(--border-shell);
+      padding: 32px 0;
     }
 
     .story-row.photo-left .story-media {
@@ -264,17 +262,16 @@
       text-justify: inter-word;
     }
 
+    /* Judul bagian tanpa garis bawah */
     .story-heading {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       font-size: clamp(1.36rem, 2vw, 1.72rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--row-accent, var(--egg-brown-dark));
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--row-accent, var(--egg-brown-dark));
     }
 
-    /* Slider informasi tanpa border / tanpa kotak coklat di samping */
+    /* Slider informasi tanpa garis / tanpa border */
     .info-viewport {
       overflow-x: auto;
       scroll-snap-type: x mandatory;
@@ -325,8 +322,7 @@
 
     .slide-subnote {
       margin: 12px 0 0;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(140, 88, 40, 0.22);
+      padding-top: 8px;
       font-size: 0.95rem;
       line-height: 1.58;
       color: var(--text-muted);
@@ -335,7 +331,7 @@
     .slide-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 12px;
       margin-top: 14px;
     }
@@ -345,32 +341,6 @@
       align-items: center;
       justify-content: center;
       margin-top: 12px;
-    }
-
-    .slide-btn-group {
-      display: flex;
-      gap: 10px;
-    }
-
-    .slide-btn {
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--egg-brown-dark);
-      background: transparent;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .slide-btn:hover {
-      background: rgba(168, 100, 37, 0.14);
-      color: var(--caramel-bottom);
     }
 
     .slide-dots {
@@ -395,7 +365,7 @@
       transform: scale(1.22);
     }
 
-    /* Slider foto otomatis + manual (bisa digeser & klik bulatan tanpa tombol Prev/Next) */
+    /* Slider foto otomatis + manual */
     .story-media {
       margin: 0;
       min-width: 0;
@@ -549,13 +519,12 @@
 
   <main class="editorial-main">
     <div class="editorial-wrap">
-      <!-- 5. Header diperbesar & tanpa subjudul panjang -->
       <header class="ipb-header">
         <div class="ipb-kicker">Smart Brooder · Panduan &amp; Spesifikasi</div>
         <h1 class="ipb-title">Informasi Telur, Fakta &amp; Tentang Alat</h1>
       </header>
 
-      <!-- 1. Shortcut 4 bagian rata tengah, tanpa border, tanpa nomor, pakai underline -->
+      <!-- Shortcut 4 bagian rata tengah, tanpa border, tanpa nomor, pakai underline -->
       <nav class="shortcut-underline-nav" aria-label="Navigasi Bagian">
         <a href="#sec-fakta" class="shortcut-underline-link">Suhu &amp; Fakta Telur</a>
         <a href="#sec-jenis" class="shortcut-underline-link">Jenis, Waktu &amp; Perlakuan</a>
@@ -563,7 +532,7 @@
         <a href="#sec-alat" class="shortcut-underline-link">Tentang Alat &amp; Komponen</a>
       </nav>
 
-      <!-- BLOK 1: FOTO BESAR DI ATAS | SLIDE INFORMASI DI BAWAHNYA (RATA KANAN-KIRI & OTOMATIS) -->
+      <!-- BLOK 1: FOTO BESAR DI ATAS | SLIDE INFORMASI DI BAWAHNYA -->
       <section class="story-row top-photo-layout" id="sec-fakta" style="--row-accent: var(--accent-amber);">
         <figure class="story-media">
           <div class="photo-viewport" data-photo-slider="fakta">
@@ -595,7 +564,7 @@
               <p class="slide-body">
                 Kisaran suhu sekitar 37.5 °C sering dijadikan acuan dasar inkubasi telur unggas; fluktuasi besar atau <em>overshoot</em> berlebih berisiko mengganggu perkembangan embrio.
               </p>
-              <p class="slide-subnote">Bergeser otomatis atau bisa digeser manual dengan tombol Prev/Next.</p>
+              <p class="slide-subnote">Bergeser otomatis atau bisa digeser manual lewat titik bulatan maupun geser layar.</p>
             </article>
 
             <article class="info-slide-item">
@@ -627,10 +596,6 @@
           </div>
 
           <div class="slide-controls">
-            <div class="slide-btn-group">
-              <button type="button" class="slide-btn" data-info-prev="fakta">Prev</button>
-              <button type="button" class="slide-btn" data-info-next="fakta">Next</button>
-            </div>
             <div class="slide-dots" data-info-dots="fakta"></div>
           </div>
         </div>
@@ -680,10 +645,6 @@
           </div>
 
           <div class="slide-controls">
-            <div class="slide-btn-group">
-              <button type="button" class="slide-btn" data-info-prev="jenis">Prev</button>
-              <button type="button" class="slide-btn" data-info-next="jenis">Next</button>
-            </div>
             <div class="slide-dots" data-info-dots="jenis"></div>
           </div>
         </div>
@@ -756,10 +717,6 @@
           </div>
 
           <div class="slide-controls">
-            <div class="slide-btn-group">
-              <button type="button" class="slide-btn" data-info-prev="doc">Prev</button>
-              <button type="button" class="slide-btn" data-info-next="doc">Next</button>
-            </div>
             <div class="slide-dots" data-info-dots="doc"></div>
           </div>
         </div>
@@ -832,10 +789,6 @@
           </div>
 
           <div class="slide-controls">
-            <div class="slide-btn-group">
-              <button type="button" class="slide-btn" data-info-prev="alat">Prev</button>
-              <button type="button" class="slide-btn" data-info-next="alat">Next</button>
-            </div>
             <div class="slide-dots" data-info-dots="alat"></div>
           </div>
         </div>
@@ -872,7 +825,7 @@
         window.lucide.createIcons();
       }
 
-      function initAutoSlider({ viewport, dotsEl, prevBtn, nextBtn, intervalMs = 3800 }) {
+      function initAutoSlider({ viewport, dotsEl, intervalMs = 3800 }) {
         if (!viewport) return;
         const slides = Array.from(viewport.children);
         const total = slides.length;
@@ -911,13 +864,6 @@
           });
         }
 
-        if (prevBtn) {
-          prevBtn.addEventListener('click', () => goTo(current - 1));
-        }
-        if (nextBtn) {
-          nextBtn.addEventListener('click', () => goTo(current + 1));
-        }
-
         let scrollTimeout = null;
         viewport.addEventListener('scroll', () => {
           clearTimeout(scrollTimeout);
@@ -947,16 +893,12 @@
         initAutoSlider({
           viewport: document.querySelector(`[data-info-slider="${key}"]`),
           dotsEl: document.querySelector(`[data-info-dots="${key}"]`),
-          prevBtn: document.querySelector(`[data-info-prev="${key}"]`),
-          nextBtn: document.querySelector(`[data-info-next="${key}"]`),
           intervalMs: 3600 + index * 450
         });
 
         initAutoSlider({
           viewport: document.querySelector(`[data-photo-slider="${key}"]`),
           dotsEl: document.querySelector(`[data-photo-dots="${key}"]`),
-          prevBtn: null,
-          nextBtn: null,
           intervalMs: 4200 + index * 500
         });
       });
