@@ -6,7 +6,7 @@
   <title>Tabel Data — Smart Brooder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
@@ -15,98 +15,89 @@
       --page-soft: #f8f1e5;
       --cocoa-soft: #ead6be;
       --cocoa-soft-bottom: #e0c7a8;
-      --cocoa-border: rgba(140, 88, 40, 0.24);
       --caramel-top: #a86425;
       --caramel-bottom: #6e3c10;
       --caramel-hover: rgba(255, 248, 238, 0.14);
-      --caramel-active: #fff8ee;
       --caramel-active-text: #4a2608;
       --caramel-border: rgba(255, 244, 226, 0.22);
       --egg-brown: #8c5828;
       --egg-brown-dark: #4a2c11;
+      --frame: #fffdf9;
       --card-bg: #fffdf9;
       --card-soft: #f5ead8;
       --border-shell: rgba(140, 88, 40, 0.24);
       --text-primary: #2d1b0c;
       --text-muted: #6e5034;
       --accent-amber: #d97706;
-      --accent-brown: #9a5b13;
       --accent-olive: #4d7c0f;
       --accent-caramel: #b45309;
       --accent-sky: #0284c7;
+      --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100vh;
-    }
+    html, body { margin: 0; padding: 0; width: 100%; min-height: 100vh; }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 15% 10%, #ffffff 0%, transparent 45%),
-        radial-gradient(circle at 85% 90%, rgba(239, 224, 200, 0.7), transparent 50%),
-        linear-gradient(160deg, var(--page-bright) 0%, var(--page-soft) 100%);
+      font-family: var(--font-body);
       color: var(--text-primary);
+      background: linear-gradient(150deg, #f1e2cc 0%, #e4cba9 100%) fixed;
+      padding: 24px;
     }
 
-    .app-frame {
-      width: 100%;
-      min-height: 100vh;
+    /* ===== Bingkai besar + sidebar bergaya tab menyatu ===== */
+    .frame {
+      max-width: 1520px;
+      min-height: calc(100vh - 48px);
+      margin: 0 auto;
+      padding: 14px;
       display: flex;
-      align-items: stretch;
+      align-items: flex-start;
+      background: var(--frame);
+      border-radius: 40px;
+      box-shadow: 0 34px 60px -30px rgba(74, 44, 17, 0.5);
     }
 
-    /* Sidebar coklat karamel penuh dari atas ke bawah */
     .side-navbar {
-      width: 242px;
+      width: 238px;
       flex-shrink: 0;
-      min-height: 100vh;
       position: sticky;
-      top: 0;
-      align-self: stretch;
-      background: linear-gradient(180deg, var(--caramel-top) 0%, var(--caramel-bottom) 100%);
+      top: 38px;
+      height: calc(100vh - 76px);
+      min-height: 560px;
+      padding: 28px 0 22px 20px;
+      border-radius: 32px;
+      background:
+        radial-gradient(120% 55% at 0% 0%, rgba(255, 236, 205, 0.3), transparent 62%),
+        linear-gradient(180deg, #c58a45 0%, var(--caramel-top) 34%, var(--caramel-bottom) 100%);
       color: #fff8ee;
-      border-right: 1px solid rgba(74, 38, 8, 0.35);
-      padding: 22px 16px;
-      box-shadow: 6px 0 24px rgba(74, 44, 17, 0.14);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
-    }
-
-    .nav-top {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      z-index: 20;
     }
 
     .nav-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 4px 8px 16px;
+      gap: 12px;
+      margin: 0 20px 42px 4px;
       text-decoration: none;
-      font-weight: 800;
-      font-size: 1.02rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.2rem;
+      line-height: 1.1;
       color: #fff8ee;
-      border-bottom: 1px dashed var(--caramel-border);
     }
 
     .nav-brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(255, 248, 238, 0.16);
-      border: 1px solid var(--caramel-border);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 248, 238, 0.2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -115,245 +106,203 @@
 
     .nav-brand-sub {
       display: block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: rgba(255, 244, 226, 0.82);
-      margin-top: 2px;
+      margin-top: 3px;
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: rgba(255, 244, 226, 0.85);
     }
 
     .nav-links {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 26px;
     }
 
     .nav-link {
+      position: relative;
       text-decoration: none;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: rgba(255, 248, 238, 0.88);
-      background: transparent;
-      border: 1px solid transparent;
+      padding: 15px 18px;
+      border-radius: 24px 0 0 24px;
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: rgba(255, 248, 238, 0.92);
       display: flex;
       align-items: center;
-      gap: 10px;
-      transition: all 0.15s ease;
+      gap: 12px;
+      transition: background 0.15s ease;
     }
 
-    .nav-link:hover {
-      color: #ffffff;
-      background: var(--caramel-hover);
-      border-color: var(--caramel-border);
-    }
+    .nav-link:hover { background: var(--caramel-hover); }
+
+    .nav-link i { width: 19px; height: 19px; flex-shrink: 0; }
 
     .nav-link.active {
       color: var(--caramel-active-text);
-      background: var(--caramel-active);
-      border-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(45, 22, 4, 0.25);
+      background: var(--frame);
     }
 
-    .nav-link i {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
+    .nav-link.active::before,
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+    }
+
+    .nav-link.active::before {
+      top: -24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 6px 6px 0 6px var(--frame);
+    }
+
+    .nav-link.active::after {
+      top: 100%;
+      border-top-right-radius: 24px;
+      box-shadow: 6px -6px 0 6px var(--frame);
     }
 
     .nav-footer-note {
-      padding: 11px 12px;
-      border-radius: 12px;
-      background: rgba(45, 22, 4, 0.24);
-      border: 1px solid var(--caramel-border);
-      font-size: 0.74rem;
+      margin: 0 20px 0 0;
+      padding: 12px 14px;
+      border-radius: 20px;
+      background: rgba(45, 22, 4, 0.3);
+      font-size: 0.8rem;
+      font-weight: 600;
       line-height: 1.45;
-      color: rgba(255, 248, 238, 0.88);
+      text-align: center;
+      color: rgba(255, 248, 238, 0.92);
     }
 
-    /* Area utama memenuhi tinggi layar */
+    /* ===== Area konten ===== */
     .content-stage {
       flex: 1;
       min-width: 0;
-      min-height: 100vh;
-      padding: 18px 22px;
+      padding: 22px 28px 30px 36px;
       display: flex;
       flex-direction: column;
-    }
-
-    .unified-cocoa-shell {
-      width: 100%;
-      flex: 1;
-      padding: 20px 22px;
-      border-radius: 22px;
-      background: linear-gradient(165deg, var(--cocoa-soft) 0%, var(--cocoa-soft-bottom) 100%);
-      border: 1px solid var(--cocoa-border);
-      box-shadow: 0 12px 30px rgba(74, 44, 17, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+      gap: 22px;
     }
 
     .topbar {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      padding: 13px 20px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-shell);
-      border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(74, 44, 17, 0.05);
-    }
-
-    .topbar-spacer {
-      display: block;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     h1.main-title {
       margin: 0;
-      text-align: center;
-      font-size: clamp(1.15rem, 1.9vw, 1.6rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
       color: var(--egg-brown-dark);
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .topbar .status-pill {
-      justify-self: end;
+      gap: 12px;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
+      gap: 9px;
+      padding: 10px 18px;
       border-radius: 999px;
-      background: rgba(140, 88, 40, 0.12);
-      border: 1px solid rgba(140, 88, 40, 0.28);
+      background: var(--card-soft);
       color: var(--egg-brown-dark);
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 800;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--accent-olive);
-      box-shadow: 0 0 8px rgba(77, 124, 15, 0.65);
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-shell);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 4px 12px rgba(74, 44, 17, 0.05);
-    }
-
-    .filter-bar {
-      display: grid;
-      grid-template-columns: minmax(170px, 1fr) minmax(170px, 1fr) minmax(130px, 0.7fr) auto auto;
-      gap: 12px;
-      align-items: end;
-      background: var(--card-soft);
-      border: 1px solid var(--border-shell);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--egg-brown-dark);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .field-label i {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    input[type="date"],
-    select {
-      width: 100%;
-      min-height: 40px;
-      padding: 7px 11px;
-      border-radius: 11px;
-      border: 1.5px solid rgba(140, 88, 40, 0.34);
-      background: #fffdf9;
-      color: var(--text-primary);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.88rem;
-      font-weight: 600;
-      outline: none;
-    }
-
-    input[type="date"]:focus,
-    select:focus {
-      border-color: var(--egg-brown);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(140, 88, 40, 0.14);
-    }
-
-    .btn {
-      min-height: 40px;
-      padding: 8px 15px;
-      border-radius: 11px;
-      border: none;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn i {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    .btn:hover {
-      opacity: 0.94;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #8c5828, #5c3614);
-      color: #fffdf9;
-    }
-
-    .btn-excel {
-      background: linear-gradient(135deg, #b45309, #78350f);
-      color: #fffdf9;
     }
 
     .table-card {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
     }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(170px, 1fr) minmax(170px, 1fr) minmax(130px, 0.7fr) auto auto;
+      gap: 14px;
+      align-items: end;
+      background: var(--card-soft);
+      border-radius: 28px;
+      padding: 18px 22px;
+    }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+
+    .field-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--egg-brown-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-label i { width: 15px; height: 15px; flex-shrink: 0; }
+
+    input[type="date"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    input[type="date"]:focus,
+    select:focus { border-color: var(--egg-brown); }
+
+    input:focus-visible, select:focus-visible, .btn:focus-visible, .nav-link:focus-visible {
+      outline: 3px solid rgba(217, 119, 6, 0.55);
+      outline-offset: 2px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+
+    .btn i { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary { background: #fcd34d; color: var(--egg-brown-dark); }
+    .btn-excel { background: linear-gradient(135deg, #b45309, #78350f); color: #fffdf9; }
 
     .table-meta {
       display: flex;
@@ -361,17 +310,18 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 0.84rem;
-      font-weight: 700;
+      padding: 0 6px;
+      font-size: 0.9rem;
+      font-weight: 800;
       color: var(--text-muted);
     }
 
     .table-wrap {
       width: 100%;
       overflow-x: auto;
-      border-radius: 14px;
-      border: 1px solid var(--border-shell);
-      background: #fffdf9;
+      border-radius: 28px;
+      background: var(--card-bg);
+      box-shadow: 0 16px 36px -22px rgba(110, 60, 16, 0.55);
     }
 
     table {
@@ -381,114 +331,75 @@
     }
 
     thead th {
-      background: linear-gradient(135deg, #8c5828, #633b16);
+      background: linear-gradient(145deg, #c98a4a 0%, var(--caramel-top) 55%, #74410f 100%);
       color: #fffdf9;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 12px 16px;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 15px 22px;
       text-align: left;
     }
 
     tbody td {
-      padding: 11px 16px;
-      border-bottom: 1px solid rgba(140, 88, 40, 0.14);
-      font-size: 0.9rem;
+      padding: 13px 22px;
+      border-bottom: 1px solid rgba(140, 88, 40, 0.12);
+      font-size: 0.96rem;
       color: var(--text-primary);
     }
 
-    tbody tr:nth-child(even) {
-      background: rgba(245, 234, 216, 0.45);
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr:nth-child(even) { background: rgba(245, 234, 216, 0.5); }
+
+    tbody tr:hover { background: var(--card-soft); }
+
+    .num-cell {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
     }
 
-    tbody tr:hover {
-      background: var(--card-soft);
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-    }
-
-    .temp-val {
-      color: #ea580c;
-    }
-
-    .hum-val {
-      color: #0284c7;
-    }
+    .temp-val { color: #c2410c; }
+    .hum-val { color: #0284c7; }
 
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 32px 16px;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    @media (max-width: 1020px) {
-      .topbar {
-        grid-template-columns: 1fr;
-        justify-items: center;
-      }
-      .topbar-spacer {
-        display: none;
-      }
-      .topbar .status-pill {
-        justify-self: center;
-      }
-      .filter-bar {
-        grid-template-columns: 1fr 1fr;
-      }
+    @media (max-width: 1100px) {
+      .filter-bar { grid-template-columns: 1fr 1fr; }
     }
 
-    @media (max-width: 860px) {
-      .app-frame {
-        flex-direction: column;
-        min-height: 100vh;
-      }
+    @media (max-width: 900px) {
+      body { padding: 12px; }
+      .frame { flex-direction: column; align-items: stretch; padding: 10px; border-radius: 28px; }
       .side-navbar {
-        width: 100%;
-        min-height: auto;
         position: static;
-        border-right: none;
-        border-bottom: 1px solid rgba(74, 38, 8, 0.35);
-        padding: 12px 14px;
-        gap: 10px;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 14px;
+        gap: 12px;
+        border-radius: 24px;
       }
-      .nav-top {
-        gap: 10px;
-      }
-      .nav-brand {
-        border-bottom: none;
-        padding: 2px 4px;
-      }
-      .nav-links {
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-      .nav-footer-note {
-        display: none;
-      }
-      .content-stage {
-        min-height: auto;
-        padding: 14px 12px 20px;
-      }
+      .nav-brand { margin: 0 0 10px; }
+      .nav-links { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+      .nav-link, .nav-link.active { border-radius: 16px; padding: 10px 14px; }
+      .nav-link.active::before, .nav-link.active::after { display: none; }
+      .nav-footer-note { display: none; }
+      .content-stage { padding: 20px 8px 20px; }
     }
 
     @media (max-width: 640px) {
-      .unified-cocoa-shell {
-        padding: 14px;
-        border-radius: 18px;
-      }
-      .filter-bar {
-        grid-template-columns: 1fr;
-      }
+      .filter-bar { grid-template-columns: 1fr; border-radius: 22px; }
     }
   </style>
 </head>
 <body>
-  <div class="app-frame">
+  <div class="frame">
     <aside class="side-navbar" aria-label="Navigasi Halaman">
       <div class="nav-top">
         <a href="index.html" class="nav-brand">
@@ -523,87 +434,84 @@
     </aside>
 
     <div class="content-stage">
-      <div class="unified-cocoa-shell">
-        <header class="topbar">
-          <span class="topbar-spacer" aria-hidden="true"></span>
-          <h1 class="main-title">
-            <i data-lucide="table" style="color: #b45309;"></i>
-            Riwayat Data Suhu &amp; Kelembaban
-          </h1>
-          <div class="status-pill">
-            <span class="dot"></span>
-            <span id="syncStatus">--</span>
-          </div>
-        </header>
+      <header class="topbar">
+        <h1 class="main-title">
+          <i data-lucide="table" style="color: #b45309;"></i>
+          Riwayat Data Suhu &amp; Kelembaban
+        </h1>
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span id="syncStatus">--</span>
+        </div>
+      </header>
 
-        <section class="card table-card">
-          <div class="filter-bar">
-            <div class="field-group">
-              <label class="field-label" for="dateFilter">
-                <i data-lucide="calendar" style="color: #8c5828;"></i>
-                Filter Tanggal
-              </label>
-              <input type="date" id="dateFilter" onchange="applyFilters()" />
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="sortOrder">
-                <i data-lucide="arrow-up-down" style="color: #b45309;"></i>
-                Urutan Waktu
-              </label>
-              <select id="sortOrder" onchange="applyFilters()">
-                <option value="desc">Terbaru ke Terlama</option>
-                <option value="asc">Terlama ke Terbaru</option>
-              </select>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="limitSelect">
-                <i data-lucide="list-filter" style="color: #0284c7;"></i>
-                Jumlah Baris
-              </label>
-              <select id="limitSelect" onchange="loadTableLogs()">
-                <option value="50">50 data</option>
-                <option value="100" selected>100 data</option>
-                <option value="250">250 data</option>
-                <option value="500">500 data</option>
-              </select>
-            </div>
-
-            <button class="btn btn-primary" onclick="loadTableLogs()">
-              <i data-lucide="refresh-cw"></i>
-              Muat Ulang
-            </button>
-
-            <button class="btn btn-excel" onclick="exportTableExcel()">
-              <i data-lucide="file-spreadsheet" style="color: #fef08a;"></i>
-              Unduh Excel
-            </button>
+      <section class="table-card">
+        <div class="filter-bar">
+          <div class="field-group">
+            <label class="field-label" for="dateFilter">
+              <i data-lucide="calendar" style="color: #8c5828;"></i>
+              Filter Tanggal
+            </label>
+            <input type="date" id="dateFilter" onchange="applyFilters()" />
           </div>
 
-          <div class="table-meta">
-            <span id="rowCountLabel">Menampilkan 0 data</span>
-            <span>Kolom: Waktu, Suhu, Kelembaban Udara</span>
+          <div class="field-group">
+            <label class="field-label" for="sortOrder">
+              <i data-lucide="arrow-up-down" style="color: #b45309;"></i>
+              Urutan Waktu
+            </label>
+            <select id="sortOrder" onchange="applyFilters()">
+              <option value="desc">Terbaru ke Terlama</option>
+              <option value="asc">Terlama ke Terbaru</option>
+            </select>
           </div>
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Waktu</th>
-                  <th>Suhu</th>
-                  <th>Kelembaban Udara</th>
-                </tr>
-              </thead>
-              <tbody id="logsTableBody">
-                <tr>
-                  <td colspan="3" class="empty-state">Memuat data dari Supabase...</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="field-group">
+            <label class="field-label" for="limitSelect">
+              <i data-lucide="list-filter" style="color: #0284c7;"></i>
+              Jumlah Baris
+            </label>
+            <select id="limitSelect" onchange="loadTableLogs()">
+              <option value="50">50 data</option>
+              <option value="100" selected>100 data</option>
+              <option value="250">250 data</option>
+              <option value="500">500 data</option>
+            </select>
           </div>
-        </section>
-      </div>
+
+          <button class="btn btn-primary" onclick="loadTableLogs()">
+            <i data-lucide="refresh-cw"></i>
+            Muat Ulang
+          </button>
+
+          <button class="btn btn-excel" onclick="exportTableExcel()">
+            <i data-lucide="file-spreadsheet" style="color: #fef08a;"></i>
+            Unduh Excel
+          </button>
+        </div>
+
+        <div class="table-meta">
+          <span id="rowCountLabel">Menampilkan 0 data</span>
+          <span>Kolom: Waktu, Suhu, Kelembaban Udara</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Suhu</th>
+                <th>Kelembaban Udara</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody">
+              <tr>
+                <td colspan="3" class="empty-state">Memuat data dari Supabase...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -664,9 +572,9 @@
 
         return `
           <tr>
-            <td class="mono">${formatWaktu(r.created_at)}</td>
-            <td class="mono temp-val">${tempText}</td>
-            <td class="mono hum-val">${humText}</td>
+            <td class="num-cell">${formatWaktu(r.created_at)}</td>
+            <td class="num-cell temp-val">${tempText}</td>
+            <td class="num-cell hum-val">${humText}</td>
           </tr>
         `;
       }).join("");
@@ -705,7 +613,7 @@
 
         allLogs = rows;
         applyFilters();
-        document.getElementById("syncStatus").innerText = `Live • ${new Date().toLocaleTimeString("id-ID")}`;
+        document.getElementById("syncStatus").innerText = `Live ${new Date().toLocaleTimeString("id-ID")}`;
       } catch (err) {
         console.error(err);
         document.getElementById("syncStatus").innerText = "Cek Koneksi";
